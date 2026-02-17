@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fortress of Hope Gospel Centre</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <!-- Sticky header with main navigation. Customize link labels and href values as needed. -->
+    <header class="site-header" id="top">
+      <div class="container nav-wrap">
+        <a class="brand" href="#home" aria-label="Fortress of Hope Home">
+          <img src="./Logo.png" alt="Fortress of Hope Logo" class="brand-logo" />
+          <span>
+            <strong>Fortress of Hope</strong>
+            <small>Gospel Centre</small>
+          </span>
+        </a>
+
+        <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+          <!-- Update these anchors to point to separate pages if needed. -->
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#ministries">Ministries</a>
+          <a href="#sermons">Sermons</a>
+          <a href="#events">Events</a>
+          <a href="#give">Give</a>
+          <a href="#contact">Contact</a>
+          <a class="btn btn-primary nav-cta" href="#visit">Join Us / Visit</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero section with background video and strong CTA. -->
+      <section class="hero" id="home">
+        <!-- Background Video -->
+        <video autoplay muted loop playsinline class="hero-video">
+          <source src="Site.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-content reveal">
+          <p class="eyebrow">Welcome Home</p>
+          <h1>Discover Hope, Faith, and Community at Fortress of Hope</h1>
+          <p>
+            Join us this Sunday for uplifting worship, practical teaching, and a caring church family where everyone is welcome.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#sermons">Watch Live</a>
+            <a class="btn btn-secondary" href="#visit">Plan Your Visit</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- About section: mission, vision, and statement of faith plus photo gallery. -->
+      <section class="section about" id="about">
+        <div class="container split reveal">
+          <div>
+            <p class="eyebrow">About Us</p>
+            <h2>Our Mission, Vision & Faith</h2>
+            <p><strong>Mission:</strong> Bringing people of different ethnic Background and Races to the Knowledge of Jesus Christ as Saviour and the establishment of the Believer in the Faith through the Teaching of the Word of God with Signs and Wonders .</p>
+            <p><strong>Vision:</strong> Building a Bible-based Ministry with Strong Pentecostal and Charismatic Traditions that will minister to the totality of Man in the Contemporary World.</p>
+            
+          </div>
+          <div class="gallery" aria-label="Church community photos">
+
+            <!-- Replace these image URLs with your own church photos. -->
+            <img src="im1.jpg" alt="Congregation worship service" />
+            <img src="im2.jpg" alt="Church community fellowship" />
+            <img src="img5.jpg" alt="Prayer and community gathering" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Ministries overview cards. Edit text and links per ministry page destinations. -->
+      <section class="section" id="ministries">
+        <div class="container reveal">
+          <p class="eyebrow">Get Connected</p>
+          <h2>Ministries for Every Stage of Life</h2>
+          
+          <div class="card-grid">
+            <article class="card">
+              <div class="icon">🎯</div>
+              <h3>Youth</h3>
+              <p>Dynamic gatherings for teens to build faith, friendships, and purpose.</p>
+              <a href="#contact">Learn More →</a>
+            </article>
+            
+            <article class="card">
+              <div class="icon">🤝</div>
+              <h3>Adults</h3>
+              <p>Bible studies, mentoring, and support groups for spiritual growth.</p>
+              <a href="#contact">Learn More →</a>
+            </article>
+            <article class="card">
+              <div class="icon">🌍</div>
+              <h3>Outreach</h3>
+              <p>Serve our city through community projects, missions, and care initiatives.</p>
+              <a href="#contact">Learn More →</a>
+            </article>
+            <article class="card">
+              <div class="icon">🏠</div>
+              <h3>Small Groups</h3>
+              <p>Find belonging in weekly groups focused on prayer, study, and fellowship.</p>
+              <a href="#contact">Learn More →</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sermons section with latest messages. Swap thumbnails and metadata. -->
+      <section class="section alt" id="sermons">
+        <div class="container reveal">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Latest Messages</p>
+              <h2>Recent Sermons</h2>
+            </div>
+            <a class="text-link" href="#">Watch All</a>
+          </div>
+          <div class="sermon-list">
+            <article class="sermon-item">
+              <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=900&q=80" alt="Sermon thumbnail" />
+              <div>
+                <h3>Victory over Anxiety</h3>
+                <p>Feb 8, 2026 · Rev. Prince & Dr Mrs Everlyn Amba</p>
+              </div>
+            </article>
+            <article class="sermon-item">
+              <img src="https://images.unsplash.com/photo-1489659639091-8b687bc4386e?auto=format&fit=crop&w=900&q=80" alt="Sermon thumbnail" />
+              <div>
+                <h3>Overcoming Fear</h3>
+                <p>February 1st, 2026 · Rev. Prince & Dr Mrs Everlyn Amba</p>
+              </div>
+            </article>
+            <article class="sermon-item">
+              <img src="love.jpg" alt="Sermon thumbnail" />
+              <div>
+                <h3>The Triumph of Love</h3>
+                <p>February 14th, 2026 · Rev. Prince & Dr Mrs Everlyn Amba</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Events list. Add registration links and dynamic event data from backend if desired. -->
+      <section class="section" id="events">
+        <div class="container reveal">
+          <p class="eyebrow">Calendar</p>
+          <h2>Upcoming Events</h2>
+          <div class="event-list">
+            <article class="event-item">
+              <div class="date-pill"><strong>APR 06</strong><span>7:00 PM</span></div>
+              <div>
+                <h3> Convention 2026</h3>
+                <p>Join us for an extended evening of worship, prayer, and encouragement.</p>
+              </div>
+              <a class="btn btn-secondary" href="#">Register</a>
+            </article>
+            <article class="event-item">
+              <div class="date-pill"><strong>APR 12</strong><span>10:30 AM</span></div>
+              <div>
+                <h3>Family Sunday Picnic</h3>
+                <p>A church-wide celebration after service with food, games, and fellowship.</p>
+              </div>
+              <a class="btn btn-secondary" href="#">Register</a>
+            </article>
+
+            <article class="event-item">
+              <div class="date-pill"><strong>APR 20</strong><span>6:30 PM</span></div>
+              <div>
+                <h3>New Members Class</h3>
+                <p>Learn our church story, beliefs, and how to get involved in ministry.</p>
+              </div>
+              <a class="btn btn-secondary" href="#">Register</a>
+            </article>
+            <article class="event-item">
+              <div class="date-pill"><strong>APR 20</strong><span>6:30 PM</span></div>
+              <div>
+                <h3>New Members Class</h3>
+                <p>Learn our church story, beliefs, and how to get involved in ministry.</p>
+              </div>
+              <a class="btn btn-secondary" href="#">Register</a>
+            </article>
+
+            <article class="event-item">
+              <div class="date-pill"><strong>APR 20</strong><span>6:30 PM</span></div>
+              <div>
+                <h3>Maturity Class</h3>
+                <p>Learn our church story, beliefs, and how to get involved in ministry.</p>
+              </div>
+              <a class="btn btn-secondary" href="#">Register</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Giving section with sample donation form. Connect action endpoint to your payment provider. -->
+      <section class="section give" id="give">
+        <div class="container split reveal">
+          <div>
+            <p class="eyebrow">Generosity</p>
+            <h2>Give Online</h2>
+            <p>
+              Your giving supports local outreach, missions, and ministry to children, students, and families. Thank you for partnering with us.
+            </p>
+          </div>
+          <form class="donation-form" action="#" method="post">
+            <label>
+              Name
+              <input type="text" name="name" placeholder="Your full name" required />
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" placeholder="you@example.com" required />
+            </label>
+            <label>
+              Amount (NGN)
+              <input type="number" name="amount" min="1" step="1" placeholder="50" required />
+            </label>
+            <button class="btn btn-primary" type="submit">Donate Now</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer with contact info, service times, links, and newsletter form. -->
+    <footer class="site-footer" id="contact">
+      <div class="container footer-grid">
+        <section>
+          <h3>Fortress of Hope Gospel Centre</h3>
+          <p>FORTRESS, OPP NDLEA, IBIAKU, NWANIBA ROAD, UYO.</p>
+          <p><strong>Service Times:</strong> Sundays 7:00 AM & 9:00 AM</p>
+          
+          <p class="socials" aria-label="Social media links">
+            <a href="https://www.facebook.com/fortressofhopegospelcentre" aria-label="Facebook">Facebook</a>
+            <a href="https://www.tiktok.com/@fortress_commission" aria-label="Tiktok">Tiktok</a>
+            <a href="#" aria-label="YouTube">YouTube</a>
+          </p>
+        </section>
+
+        <section class="footer-links" aria-label="Footer navigation">
+          <h4>Quick Links</h4>
+          <a href="#about">About</a>
+          <a href="#ministries">Ministries</a>
+          <a href="#sermons">Sermons</a>
+          <a href="#events">Events</a>
+          <a href="#give">Give</a>
+        </section>
+
+        <section id="visit">
+          <h4>Stay Updated</h4>
+          <p>Subscribe for weekly updates and upcoming event reminders.</p>
+          <form class="newsletter" action="#" method="post">
+            <input type="email" name="newsletter-email" placeholder="Enter your email" required />
+            <button class="btn btn-secondary" type="submit">Subscribe</button>
+          </form>
+        </section>
+      </div>
+      <div class="container footer-bottom">
+        <p>© <span id="year"></span> Fortress of Hope Gospel Centre. All rights reserved.</p>
+        <a href="#">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <script>
+      // Set current year in footer
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Mobile menu toggle
+      document.addEventListener("DOMContentLoaded", function () {
+        const menuToggle = document.querySelector(".menu-toggle");
+        const primaryNav = document.querySelector(".primary-nav");
+
+        menuToggle.addEventListener("click", function () {
+          primaryNav.classList.toggle("open");
+          menuToggle.classList.toggle("active");
+
+          const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+          menuToggle.setAttribute("aria-expanded", !expanded);
+        });
+
+        // Close menu when link clicked
+        document.querySelectorAll(".primary-nav a").forEach(link => {
+          link.addEventListener("click", () => {
+            primaryNav.classList.remove("open");
+            menuToggle.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+            }
+          });
+        }, {
+          threshold: 0.1,
+          rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+      });
+    </script>
+
+  </body>
+</html>
