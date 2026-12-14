@@ -195,6 +195,10 @@ get('publish').onclick=async()=>{
   get('site').inert=true;
   try{
     const saved=await church('publish',{data});
+    const check=await fetch('/api/church?published='+saved.version,{cache:'no-store'}).then(r=>r.json());
+    if(check.version!==saved.version || data.portraits.some((id,i)=>id && id!==check.portraits?.[i])){
+      throw Error('Could not verify the public photos. Reload the dashboard to check the saved version.');
+    }
     buildSite(saved);change(false);
     get('photoStatus').textContent='Published. Open the pastors page to check your changes.';
     const a=el('a',' View pastors ↗');a.href='/pastors/';a.target='_blank';a.rel='noopener';

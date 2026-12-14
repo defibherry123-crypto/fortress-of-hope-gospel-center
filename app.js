@@ -1,6 +1,14 @@
-const localPhotos = {};
+const localPhotos = {
+  "prince": "/photos/prince.jpg",
+  "evelyn": "/photos/evelyn.jpg",
+  "together": "/photos/together.jpg",
+  "4dda6cd2a5ba6f971e1fca7cd3d96679ccdd137fa21163e93e5f429d59d44f32": "/photos/prince.jpg",
+  "e366f2b9534b3a0851601b9058cbb1eaaa8ed8eeca7bdbfd4112f1d4f091fcec": "/photos/evelyn.jpg",
+  "06bffe18c9cfbf4d3f1133c9d04dbd6a9d17ed9cd999be9895df72bd56f1ea88": "/photos/together.jpg"
+};
 function photoURL(id){
-  return /^[a-f0-9]{64}$/.test(id||'') ? '/api/photo?id='+id : localPhotos[id];
+  if(Object.hasOwn(localPhotos,id))return localPhotos[id];
+  return /^[a-f0-9]{64}$/.test(id||'') ? '/api/photo?id='+id : undefined;
 }
 const churchData=fetch('/api/church').then(r=>r.ok?r.json():Promise.reject()).catch(()=>null);
 if(document.querySelector("#scene")) {

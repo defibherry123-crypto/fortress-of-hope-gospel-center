@@ -92,7 +92,7 @@ messages=''
 for slug,title,day,img in [('triumph-of-love','The Triumph of Love',14,29),('victory-over-anxiety','Victory over Anxiety',8,2),('overcoming-fear','Overcoming Fear',1,10)]:
     route = 'media/'+slug
     date = f'{day} February 2026'
-    image = {2:'im1.jpg',10:'img5.jpg',29:'im2.jpg'}[img]
+    image = {2:'photos/prince.jpg',10:'photos/evelyn.jpg',29:'photos/together.jpg'}[img]
     messages += link(route,f'<img src="@@{image}" alt=""><strong>{title}</strong>{date}','message')
     page(route,title,banner(title,date+' · Rev. Prince &amp; Dr Mrs Evelyn Amba',image,btn(videos,'Browse Facebook Videos')+btn('media/messages','All Messages'))+section('Looking for this message?',f'<p>Search the church’s Facebook videos for “{title}” or ask the church for the recording from {date}.</p>'+btn(fb,'Ask the Church')))
 archive = '''<form role="search"><input type="search" aria-label="Search messages" placeholder="Search by title or date"><button class="btn">Search</button></form><p role="status"></p><div class="grid">'''+messages+'</div>'
@@ -113,7 +113,7 @@ eventblock = """<section class="wrap programme"><div class="eyeline">Gather with
 <article><h3>Cross Over Service</h3><p>Thursday 31 December 2026 · 9:00 pm WAT</p></article>
 </div>"""+btn('uyo','Get directions')+btn('events','All events')+'</section>'
 portraits = """<section class="wrap"><div class="eyeline">Our pastors</div><h2>Rev. Prince &amp; Dr Mrs Evelyn Amba</h2>
-<div class="leaders"><article><img data-portrait="0" src="/im2.jpg" alt=""><h3>Rev. Prince Amba</h3><p>Explore Rev. Prince’s teaching ministry and watch messages from Fortress of Hope in Uyo.</p>"""+btn(youtube,'Visit YouTube')+"""</article><article><img data-portrait="1" src="/img5.jpg" alt=""><h3>Dr Mrs Evelyn Amba</h3><p>Join Dr Mrs Evelyn in prayer and worship with the Fortress of Hope church family.</p>"""+btn(prayer,'Ask for Prayer')+'</article></div></section>'
+<div class="leaders"><article><img data-portrait="0" src="/photos/prince.jpg" alt="Rev. Prince Amba"><h3>Rev. Prince Amba</h3><p>Explore Rev. Prince’s teaching ministry and watch messages from Fortress of Hope in Uyo.</p>"""+btn(youtube,'Visit YouTube')+"""</article><article><img data-portrait="1" src="/photos/evelyn.jpg" alt="Dr Mrs Evelyn Amba"><h3>Dr Mrs Evelyn Amba</h3><p>Join Dr Mrs Evelyn in prayer and worship with the Fortress of Hope church family.</p>"""+btn(prayer,'Ask for Prayer')+'</article></div></section>'
 page('pastors','Our Pastors',portraits+nextblock)
 page('gallery','Church Gallery',section('Life at Fortress','''<p>Worship, prayer and fellowship in Uyo.</p><div id="gallery" class="pictures"></div>''')+section('Service highlights','<video controls playsinline preload="none" poster="/im4.jpg" src="/Site.mp4"></video>'))
 page('devotionals','Daily Devotional',section('Today’s devotional','<article id="reading"></article>'+btn('media','Explore messages')))
@@ -153,7 +153,7 @@ for slug,(title,body) in pages.items():
 <link rel="stylesheet" href="@@styles.css">
 <meta name="description" content="{escape(title)} · Fortress of Hope Gospel Centre, Ibiaku, Nwaniba Road, Uyo. Join us on Sundays at 7 am and 9 am WAT.">
 <link rel="canonical" href="https://fortress-of-hope-gospel-center.vercel.app/{slug+'/' if slug else ''}">
-<meta property="og:title" content="{escape(title)}"><meta property="og:image" content="https://fortress-of-hope-gospel-center.vercel.app/im2.jpg">
+<meta property="og:title" content="{escape(title)}"><meta property="og:image" content="https://fortress-of-hope-gospel-center.vercel.app/photos/together.jpg">
 <script defer src="@@app.js"></script><script defer src="@@church.js"></script></head>
 <body>{header}{sub}
 <main>{body}</main>
