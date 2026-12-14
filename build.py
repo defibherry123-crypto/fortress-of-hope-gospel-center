@@ -57,10 +57,12 @@ icons = ['<path d="M3 16 11 4q1-1 1 2v9l-6 6m15-5L13 4q-1-1-1 2v9l6 6M3 15l5 4m1
  '<circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>']
 steps = '<div class="grid steps">'+''.join(link(u,f'<svg viewBox="0 0 24 24">{icon}</svg><span><strong>{t}</strong>{s}</span>','card') for icon,(u,t,s) in zip(icons,[(prayer,'Ask for Prayer','Let us pray with you.'),(group,'Join a Small Group','Meet people to grow with.'),(new,'New to Fortress?','Introduce yourself.')]))+'</div>'
 nextblock = section('Find Your Next Step','<p>Whether it’s your first Sunday or you’ve been with us for years, there’s a way to connect.</p>'+steps)
+theme = 'GREATER GLORY'
+theme_year = 2026
 page('','Fortress of Hope Gospel Centre | Uyo',f'''
 <section class="hero">
 <video id="scene" muted loop playsinline preload="none" poster="im2.jpg" aria-hidden="true"></video>
-<div><h1>Find hope.<br>Find home.</h1><p>Welcome to Fortress of Hope Gospel Centre. Join us in Uyo for worship, the Word, and a church family that welcomes you as you are.</p>{btn('events','Upcoming Events')}{btn('media','Watch Messages')}</div>
+<div><span class="year-theme">{theme_year} theme · {theme}</span><h1>Find hope.<br>Find home.</h1><p>Welcome to Fortress of Hope Gospel Centre. Join us in Uyo for worship, the Word, and a church family that welcomes you as you are.</p>{btn('events','Upcoming Events')}{btn('media','Watch Messages')}</div>
 <button id="playback" aria-label="Play background video">▶</button></section>
 <div class="strip"><strong>Sunday at Fortress</strong><div>Join us at 7:00 AM or 9:00 AM on Nwaniba Road, Uyo.<br>{btn('uyo','See Service Times')}</div></div>
 <section class="banner center" style="--photo:url(im2.jpg)"><div><img src="Logo.png" alt=""><h2>Fortress of Hope Online</h2><p>Join us from wherever you are. Watch Sunday services and catch up on messages from our pastors.</p>{btn('online','Watch Live')}</div></section>
@@ -82,7 +84,7 @@ page('online','Watch Live',f'''<section class="stream">
 <div class="screen">{player}</div>
 <div class="options">{link(youtube+'/live','YouTube Live')} {link(live_url,'Facebook Live')} {link(videos,'Past Services')} {link(prayer,'Ask for Prayer')}</div>
 </section>'''+nextblock)
-page(about,'Who We Are',banner('Who we are','We are a Bible-based Pentecostal church in Uyo. Our mission is to help people of every race and background know Jesus Christ as Saviour and grow in faith through the teaching of God’s Word, with signs and wonders.','img5.jpg',btn(faith,'Our Beliefs')+btn(visit,'What to Expect'))+section('Our vision','<p>We draw on Pentecostal and charismatic traditions to serve the whole person in today’s world.</p>'+btn('ministries','Explore Ministries'))+nextblock)
+page(about,'Who We Are',banner('Who we are','We are a Bible-based Pentecostal church in Uyo.','img5.jpg',btn(faith,'Our Beliefs')+btn(visit,'What to Expect'))+f'<section class="wrap annual-theme"><span class="year-theme">Our theme for {theme_year}</span><h2>{theme}</h2>'+btn('ministries','Explore Ministries')+'</section>'+nextblock)
 page(visit,'What to Expect',banner('Your first Sunday','Come to either service for music, prayer, and teaching from the Bible. You’re welcome to come on your own or bring someone with you.','im2.jpg',btn('uyo','Plan Your Visit'))+section('Before you come',faq(('Where do I go?',address+'.'),('Which service should I attend?','Choose the time that works for you, 7:00 AM or 9:00 AM on Sunday.'),('How can I meet people?',link(group,'Ask about a small group')+' or introduce yourself after service.'))))
 page(faith,'Our Beliefs',banner('Our beliefs','We believe in Jesus Christ as Saviour. We teach the Bible so believers can grow in faith and put God’s Word into practice.','im1.jpg',btn('media','Explore Messages'))+section('Our Pentecostal faith','<p>Prayer, worship, and the work of the Holy Spirit are central to our life together. We believe God continues to work through signs and wonders.</p>'+btn('contact','Ask a Question')))
 page('giving','Giving',banner('Why give?','Giving is one way we worship God and care for our neighbours. Thank you for supporting the work of Fortress of Hope in Uyo.','im2.jpg',btn('giving/ways','Ways to Give'))+section('Questions about giving?',btn('giving/faq','Read the FAQ')))

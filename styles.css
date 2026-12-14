@@ -189,3 +189,7 @@ header nav a.on-air{color:#bc1835}
 .hero .btn+.btn{background:white;color:var(--navy)}
 @media(max-width:560px){.hero .btn{font-size:13px;padding:12px;margin-right:4px}}
 #pastor-message{scroll-margin-top:110px}
+
+.year-theme{display:block;font-weight:800;font-size:clamp(.78rem,1.1vw,1rem);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem}
+.annual-theme{background:linear-gradient(120deg,#eff5ff,#fff);color:#1348cc}
+.annual-theme h2{font-size:clamp(1.8rem,6vw,5rem);line-height:1.1}
