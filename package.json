@@ -1,0 +1,1 @@
+{"private":true,"name":"fortress-of-hope","version":"1.0.0","dependencies":{"jpeg-js":"^0.4.4"},"scripts":{"build":"node recover.cjs"}}
