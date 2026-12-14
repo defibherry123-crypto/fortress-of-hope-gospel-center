@@ -64,7 +64,10 @@ get('login').onsubmit=async e=>{
     get('role').textContent=({media:'Media editor',admin:'Administrator',care:'Pastoral care'})[role];
     const allowed={media:['editor','site'],admin:['editor','site','care','staff'],care:['care']}[role];
     document.querySelectorAll('[data-pane]').forEach(b=>b.hidden=!allowed.includes(b.dataset.pane));
-    switchTo(allowed[0]);
+    if(location.hash==='#portraits' && allowed.includes('site')){
+      switchTo('site');
+      get('portraits').scrollIntoView({block:'center'});
+    }else switchTo(allowed[0]);
   }
   catch(err){key='';notice(err.message);}
 };
