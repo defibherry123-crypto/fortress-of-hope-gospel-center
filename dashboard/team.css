@@ -24,3 +24,9 @@ main img{width:min(180px,100%);display:block;border-radius:8px}
 #portraits{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
 #portraits>div,.pic,label{min-width:0}
 article,#secret{overflow-wrap:anywhere;white-space:pre-wrap;padding:12px 0}
+
+#uploads{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:14px}
+#uploads>div{padding:10px;background:#f1f6ff;border-radius:14px}
+#uploads img{width:100%;aspect-ratio:3/2;object-fit:contain}
+#uploads button{margin-right:12px;font-size:14px}
+#photoStatus{font-weight:700}

@@ -106,6 +106,7 @@ function switchTo(id){
   });
   get('secret').textContent='';
   notice('');
+  if(id==='site')loadPhotos();
   if(id==='care')inbox();
   if(id==='staff')people();
 }
@@ -120,7 +121,9 @@ function photo(box,label,id=''){
     preview.hidden=!value;
     if(value.length===64)preview.src='/api/photo?id='+value;else preview.hidden=true;
   }
-  preview.onerror=()=>preview.hidden=true;
+  box.choose=value=>{box.dataset.image=value;update();change();
+    get('photoStatus').textContent='Photo selected. Click Publish website updates to make it public.';};
+  preview.onerror=()=>{preview.hidden=true;notice('Could not load the saved image.');};
   update();
   input.onchange=async()=>{
     if(!input.files.length)return;
@@ -135,7 +138,8 @@ function photo(box,label,id=''){
       canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);
       bitmap.close();
       const {id}=await church('photo',{photo:canvas.toDataURL('image/jpeg',0.86)});
-      box.dataset.image=id;update();change();
+      box.choose(id);
+      if(!get('site').hidden)loadPhotos();
       notice('Uploaded. Publish changes to show this photo on the website.');
     }catch(err){notice(err.message);}
     finally{input.value='';document.body.inert=false;}
@@ -189,7 +193,14 @@ get('publish').onclick=async()=>{
     date:n.querySelector('.date')?.value,image:n.querySelector('.pic')?.dataset.image
   }));
   get('site').inert=true;
-  try{buildSite(await church('publish',{data}));change(false);notice('Website updated. Refresh the public page in one minute.');}
+  try{
+    const saved=await church('publish',{data});
+    buildSite(saved);change(false);
+    get('photoStatus').textContent='Published. Open the pastors page to check your changes.';
+    const a=el('a',' View pastors ↗');a.href='/pastors/';a.target='_blank';a.rel='noopener';
+    get('photoStatus').append(a);
+    notice('Website updated.');
+  }
   catch(err){notice(err.message);}
   finally{get('site').inert=false;}
 };
@@ -228,3 +239,28 @@ get('invite').onclick=async()=>{
     get('person').value='';people();
   }catch(err){notice(err.message);}
 };
+
+get('publishHere').onclick=()=>get('publish').click();
+async function loadPhotos(cursor='0'){
+  const gallery=get('uploads');
+  if(cursor==='0')gallery.replaceChildren();
+  get('more').hidden=true;
+  try{
+    const {ids,next}=await church('photos',{cursor});
+    for(const id of ids){
+      const card=el('div'),img=el('img');
+      img.src='/api/photo?id='+id;img.loading='lazy';img.alt='Uploaded photo';
+      card.append(img);
+      ['Rev. Prince','Dr Mrs Evelyn','Together'].forEach((name,i)=>{
+        card.append(actionButton(name,()=>{
+          get('portraits').children[i].choose(id);
+          get('portraits').scrollIntoView({block:'center'});
+        }));
+      });
+      gallery.append(card);
+    }
+    get('more').hidden=next==='0';
+    get('more').onclick=()=>loadPhotos(next);
+    if(!gallery.children.length&&next==='0')gallery.textContent='No saved photos found. Use the photo fields above.';
+  }catch{if(!gallery.children.length)gallery.textContent='Could not load saved photos. Try opening Website again.';}
+}

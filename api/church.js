@@ -7,7 +7,7 @@ module.exports=async(req,res)=>{
   try {
     if(req.method==='GET'){
       const data=await content();
-      res.setHeader('Cache-Control','public, max-age=10, s-maxage=30');
+      res.setHeader('Cache-Control','private, no-store');
       const {WHATSAPP_NUMBER,BANK_NAME,BANK_ACCOUNT,BANK_HOLDER,PAYSTACK_SECRET_KEY}=process.env;
       return res.json({...data,whatsapp:/^[1-9]\d{7,14}$/.test(WHATSAPP_NUMBER||'')?WHATSAPP_NUMBER:'',
         bank:BANK_NAME&&BANK_HOLDER&&/^\d{10}$/.test(BANK_ACCOUNT||'')?[BANK_NAME,BANK_HOLDER,BANK_ACCOUNT]:null,
@@ -24,6 +24,13 @@ module.exports=async(req,res)=>{
         try{data=validate(b.data);}catch{return fail(400,'Check each title, date, photo and description.');}
         if(!await save(data))return fail(409,'Another editor published changes. Reload before editing.');
         return res.json(data);
+      }
+      if(b.action==='photos'){
+        const cursor=String(b.cursor||'0');
+        if(!/^\d{1,20}$/.test(cursor))return fail(400,'Invalid page.');
+        const [next,keys]=await redis('SCAN',cursor,'MATCH',prefix+'photo:*','COUNT',40);
+        const ids=keys.map(k=>k.slice((prefix+'photo:').length)).filter(id=>/^[a-f0-9]{64}$/.test(id));
+        return res.json({next:String(next),ids});
       }
       if(b.action==='photo'){
         const raw=b.photo;
