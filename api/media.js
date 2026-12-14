@@ -9,7 +9,7 @@ module.exports = async (req,res) => {
     }
     if (req.method!=='POST') return fail(405,'Method not allowed.');
     if (!media.ready) return fail(503,'Dashboard setup is incomplete. Ask the site owner to connect storage and enable staff access.');
-    if (!media.authorized(req.headers.authorization)) return fail(401,'Invalid staff key.');
+    if (!['admin','media'].includes(await require('../lib/church').role(req.headers.authorization))) return fail(401,'Invalid staff key.');
     const state = await media.read();
     if (req.body?.action==='open') return res.json(state);
     if (req.body?.action!=='save') return fail(400,'Invalid action.');

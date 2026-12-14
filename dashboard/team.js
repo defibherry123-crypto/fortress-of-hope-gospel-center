@@ -16,8 +16,8 @@ get('logout').onclick=()=>{
   key='';dirty=false;location.reload();
 };
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
-async function request(body) {
-  const res=await fetch('/api/media',{method:'POST',headers:{
+async function request(body,endpoint="/api/media") {
+  const res=await fetch(endpoint,{method:'POST',headers:{
     'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify(body)});
   const result=await res.json();
   if(!res.ok) throw Error(result.error || 'Unable to save. Please try again.');
@@ -25,6 +25,7 @@ async function request(body) {
 }
 function row(item={visible:true}) {
   const node=get('row').content.firstElementChild.cloneNode(true);
+  photo(node.querySelector('.thumbnail'),'Thumbnail',item.image);
   node.querySelector('.title').value=item.title||'';
   node.querySelector('.date').value=item.date||'';
   node.querySelector('.recording').value=item.url||'';
@@ -52,13 +53,26 @@ get('login').onsubmit=async e=>{
   e.preventDefault();
   key=get('key').value.trim();
   get('key').value='';
-  try {render(await request({action:'open'}));}
+  try {
+    const {role,content}=await church('open');
+    if(role!=='care') {
+      render(await request({action:'open'}));
+      buildSite(content);
+    }
+    get('login').hidden=true;
+    get('tools').hidden=get('logout').hidden=false;
+    get('role').textContent=({media:'Media editor',admin:'Administrator',care:'Pastoral care'})[role];
+    const allowed={media:['editor','site'],admin:['editor','site','care','staff'],care:['care']}[role];
+    document.querySelectorAll('[data-pane]').forEach(b=>b.hidden=!allowed.includes(b.dataset.pane));
+    switchTo(allowed[0]);
+  }
   catch(err){key='';notice(err.message);}
 };
 get('save').onclick=async()=>{
   if(mode.value==='manual' && !get('url').value.trim())return notice('Add the public broadcast URL.');
   for(const input of list.querySelectorAll('input')) if(!input.reportValidity())return;
   const sermons=Array.from(list.children,n=>({
+    image:n.querySelector('.thumbnail').dataset.image||'',
     title:n.querySelector('.title').value,date:n.querySelector('.date').value,
     url:n.querySelector('.recording').value.trim(),visible:n.querySelector('.visible').checked
   }));
@@ -73,3 +87,141 @@ get('save').onclick=async()=>{
 fetch('/api/media').then(r=>r.json()).then(data=>{
   if(!data.ready && !key)notice('Staff access is awaiting setup by the site owner.');
 }).catch(()=>notice('Could not check staff access. Try signing in.'));
+const church=(action,fields={})=>request({action,...fields},'/api/church');
+const el=(tag,text='')=>{const e=document.createElement(tag);e.textContent=text;return e;};
+function actionButton(title,handler){
+  const b=el('button',title);
+  b.onclick=handler;
+  return b;
+}
+function switchTo(id){
+  if(dirty)return notice('Publish your changes or reload to discard them before switching sections.');
+  document.querySelectorAll('[data-pane]').forEach(b=>{
+    const active=b.dataset.pane===id;
+    get(b.dataset.pane).hidden=!active;
+    b.classList.toggle('selected',active);
+  });
+  get('secret').textContent='';
+  notice('');
+  if(id==='care')inbox();
+  if(id==='staff')people();
+}
+document.querySelectorAll('[data-pane]').forEach(b=>b.onclick=()=>switchTo(b.dataset.pane));
+function photo(box,label,id=''){
+  box.dataset.image=id;
+  const input=el('input'),wrapper=el('label',label),preview=el('img');
+  input.type='file';input.accept='image/jpeg,image/png,image/webp';
+  preview.alt='';preview.hidden=true;
+  function update(){
+    const value=box.dataset.image;
+    preview.hidden=!value;
+    if(value.length===64)preview.src='/api/photo?id='+value;else preview.hidden=true;
+  }
+  preview.onerror=()=>preview.hidden=true;
+  update();
+  input.onchange=async()=>{
+    if(!input.files.length)return;
+    const file=input.files[0];
+    document.body.inert=true;
+    try{
+      if(file.size>15000000)throw Error('Select a photo under 15 MB.');
+      const bitmap=await createImageBitmap(file);
+      const canvas=el('canvas');
+      const scale=Math.min(1,1400/Math.max(bitmap.width,bitmap.height));
+      canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);
+      canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);
+      bitmap.close();
+      const {id}=await church('photo',{photo:canvas.toDataURL('image/jpeg',0.86)});
+      box.dataset.image=id;update();change();
+      notice('Uploaded. Publish changes to show this photo on the website.');
+    }catch(err){notice(err.message);}
+    finally{input.value='';document.body.inert=false;}
+  };
+  wrapper.append(input);
+  box.append(wrapper,preview,actionButton('Clear photo',()=>{box.dataset.image='';update();change();}));
+}
+const types={events:'Events',devotionals:'Devotionals',testimonies:'Approved testimonies',gallery:'Gallery'};
+let siteVersion;
+function entry(type,item={}){
+  const field=el('fieldset');
+  function add(name,label,kind='text'){
+    const node=el(kind==='textarea'?'textarea':'input');
+    node.className=name;if(kind!=='textarea')node.type=kind;node.value=item[name]||'';
+    node.maxLength=kind==='textarea'?2500:160;
+    const box=el('label',label);box.append(node);field.append(box);
+  }
+  add('title',type==='testimonies'?'Approved name or initials':'Title');
+  if(type==='events')add('date','Date and time in Uyo','datetime-local');
+  if(type==='devotionals')add('date','Reading date','date');
+  add('text','Text','textarea');
+  if(['gallery','events'].includes(type)){
+    const box=el('div');box.className='pic';photo(box,type==='events'?'Event flyer':'Photo',item.image);
+    field.append(box);
+  }
+  field.append(actionButton('Remove',()=>{field.remove();change();}));
+  return field;
+}
+function buildSite(data){
+  siteVersion=data.version;
+  get('announcement').value=data.announcement;
+  get('portraits').replaceChildren();
+  ['Rev. Prince','Dr Mrs Evelyn','Together'].forEach((name,i)=>{
+    const box=el('div');photo(box,name,data.portraits?.[i]||['prince','evelyn','together'][i]);get('portraits').append(box);
+  });
+  get('collections').replaceChildren();
+  for(const [type,title] of Object.entries(types)){
+    const section=el('section'),rows=el('div');rows.id=type;
+    rows.append(...data[type].map(item=>entry(type,item)));
+    section.append(el('h2',title),actionButton('+ Add entry',()=>{rows.prepend(entry(type));change();}),rows);
+    get('collections').append(section);
+  }
+}
+get('site').oninput=()=>change();
+get('publish').onclick=async()=>{
+  if(!confirm('Publish website updates? Only publish approved photos and testimonies.'))return;
+  const data={version:siteVersion,announcement:get('announcement').value,
+    portraits:Array.from(get('portraits').children,n=>n.dataset.image)};
+  for(const type in types)data[type]=Array.from(get(type).children,n=>({
+    title:n.querySelector('.title').value,text:n.querySelector('.text').value,
+    date:n.querySelector('.date')?.value,image:n.querySelector('.pic')?.dataset.image
+  }));
+  get('site').inert=true;
+  try{buildSite(await church('publish',{data}));change(false);notice('Website updated. Refresh the public page in one minute.');}
+  catch(err){notice(err.message);}
+  finally{get('site').inert=false;}
+};
+async function inbox(){
+  try{
+    const notes=await church('inbox');
+    get('notes').replaceChildren(...notes.map(note=>{
+      const row=el('article');
+      row.append(el('strong',note.type+' · '+new Date(note.time).toLocaleString()),el('p',note.name+' '+note.contact),el('p',note.message),
+        actionButton('Delete permanently',async()=>{
+          if(!confirm('Permanently delete this request?'))return;
+          try{await church('remove',{id:note.id});inbox();}catch(err){notice(err.message);}
+        }));
+      return row;
+    }));
+    if(!notes.length)get('notes').textContent='No new requests.';
+  }catch(err){notice(err.message);}
+}
+get('reload').onclick=inbox;
+async function people(){
+  try{
+    get('people').replaceChildren(...(await church('staff')).map(person=>{
+      const row=el('article',person.name+' · '+person.role+' ');
+      row.append(actionButton('Revoke access',async()=>{
+        if(!confirm('Revoke this key?'))return;
+        try{await church('revoke',{id:person.id});get('secret').textContent='';people();}catch(err){notice(err.message);}
+      }));
+      return row;
+    }));
+  }catch(err){notice(err.message);}
+}
+get('invite').onclick=async()=>{
+  try{
+    const result=await church('invite',{name:get('person').value,role:get('permission').value});
+    get('secret').textContent='Save this key privately now. It is shown once. '+result.key;
+    get('person').value='';people();
+  }catch(err){notice(err.message);}
+};

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard/
+Disallow: /api/
+Sitemap: https://fortress-of-hope-gospel-center.vercel.app/sitemap.xml

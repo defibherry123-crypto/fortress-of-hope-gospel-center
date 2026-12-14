@@ -1,3 +1,8 @@
+const localPhotos = {};
+function photoURL(id){
+  return /^[a-f0-9]{64}$/.test(id||'') ? '/api/photo?id='+id : localPhotos[id];
+}
+const churchData=fetch('/api/church').then(r=>r.ok?r.json():Promise.reject()).catch(()=>null);
 if(document.querySelector("#scene")) {
 const hero = document.querySelector('#scene');
 const playback = document.querySelector('#playback');
@@ -32,15 +37,16 @@ if (search) {
     }
     document.querySelector('[role=status]').textContent = count ? '' : 'No matching messages. Try a different title or date.';
   }
-  fetch('/api/media').then(r=>r.json()).then(({ready,sermons})=>{
+  Promise.all([fetch('/api/media').then(r=>r.json()),churchData]).then(([{ready,sermons},site])=>{
     if (!ready) return;
     const grid = document.querySelector('[role=status] + .grid');
-    const cards = sermons.map(({title,date,url})=>{
+    const cards = sermons.map(({title,date,url,image},i)=>{
       const card=document.createElement('a');
       card.className='message';
       card.href=url;
       const img=document.createElement('img');
-      img.src=grid.querySelector('a[href$="'+url.split('/').at(-2)+'/"] img')?.src || '/im2.jpg';
+      const slot=({'triumph-of-love':2,'victory-over-anxiety':0,'overcoming-fear':1})[url.split('/').at(-2)]??i%3;
+      img.src=photoURL(image)||photoURL(site?.portraits?.[slot])||photoURL(['prince','evelyn','together'][slot])||grid.querySelector('a[href$="'+url.split('/').at(-2)+'/"] img')?.src || '/im2.jpg';
       img.alt='';
       const name=document.createElement('strong');
       name.textContent=title;

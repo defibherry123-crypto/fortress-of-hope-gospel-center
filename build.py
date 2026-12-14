@@ -20,10 +20,10 @@ tabs = [
  [('media','Media'),('media/messages','Messages'),('media/highlights','Church Highlights')],
  [('locations','Locations'),('uyo','Uyo'),('online','Online')],
  [('worship','Worship'),('media/highlights','Highlights'),('serve','Start Serving')],
- [('nextsteps','Next Steps'),(prayer,'Prayer'),(group,'Small Groups'),(new,'New Here?')]]
-groups = [('Ways to Connect',[(new,'New Here?'),('ministries','Ministries'),('youth','Youth'),('adults','Adults'),(group,'Small Groups'),('missions','Outreach'),('serve','Start Serving'),('events','Events')]),
- ('About Us',tabs[0]+[('uyo','Service Times'),('contact','Contact Us')]),
- ('Watch & Grow',[('online','Watch Live'),('media/messages','Messages'),('media/highlights','Church Highlights'),('worship','Worship'),('nextsteps','Next Steps'),(prayer,'Ask for Prayer'),('giving','Give')])]
+ [('nextsteps','Next Steps'),('devotionals','Daily Devotional'),(prayer,'Prayer'),(group,'Small Groups'),(new,'New Here?')]]
+groups = [('Ways to Connect',[(new,'New Here?'),('ministries','Ministries'),('youth','Youth'),('adults','Adults'),(group,'Small Groups'),('missions','Outreach'),('serve','Start Serving'),('events','Events'),('gallery','Gallery'),('testimonies','Testimonies')]),
+ ('About Us',tabs[0]+[('uyo','Service Times'),('contact','Contact Us'),('pastors','Our Pastors')]),
+ ('Watch & Grow',[('online','Watch Live'),('media/messages','Messages'),('media/highlights','Church Highlights'),('worship','Worship'),('nextsteps','Next Steps'),('devotionals','Daily Devotional'),(prayer,'Ask for Prayer'),('giving','Give')])]
 def logo(name):
     return f'<img class="social-logo" src="@@{name.lower()}.svg" alt="{name}" width="30" height="30">'
 def link(url,label,cl=''):
@@ -60,7 +60,7 @@ nextblock = section('Find Your Next Step','<p>Whether it’s your first Sunday o
 page('','Fortress of Hope Gospel Centre | Uyo',f'''
 <section class="hero">
 <video id="scene" muted loop playsinline preload="none" poster="im2.jpg" aria-hidden="true"></video>
-<div><h1>Find hope.<br>Find home.</h1><p>Welcome to Fortress of Hope Gospel Centre. Join us in Uyo for worship, the Word, and a church family that welcomes you as you are.</p></div>
+<div><h1>Find hope.<br>Find home.</h1><p>Welcome to Fortress of Hope Gospel Centre. Join us in Uyo for worship, the Word, and a church family that welcomes you as you are.</p>{btn('events','Upcoming Events')}{btn('media','Watch Messages')}</div>
 <button id="playback" aria-label="Play background video">▶</button></section>
 <div class="strip"><strong>Sunday at Fortress</strong><div>Join us at 7:00 AM or 9:00 AM on Nwaniba Road, Uyo.<br>{btn('uyo','See Service Times')}</div></div>
 <section class="banner center" style="--photo:url(im2.jpg)"><div><img src="Logo.png" alt=""><h2>Fortress of Hope Online</h2><p>Join us from wherever you are. Watch Sunday services and catch up on messages from our pastors.</p>{btn('online','Watch Live')}</div></section>
@@ -84,17 +84,17 @@ page('online','Watch Live',f'''<section class="stream">
 </section>'''+nextblock)
 page(about,'Who We Are',banner('Who we are','We are a Bible-based Pentecostal church in Uyo. Our mission is to help people of every race and background know Jesus Christ as Saviour and grow in faith through the teaching of God’s Word, with signs and wonders.','img5.jpg',btn(faith,'Our Beliefs')+btn(visit,'What to Expect'))+section('Our vision','<p>We draw on Pentecostal and charismatic traditions to serve the whole person in today’s world.</p>'+btn('ministries','Explore Ministries'))+nextblock)
 page(visit,'What to Expect',banner('Your first Sunday','Come to either service for music, prayer, and teaching from the Bible. You’re welcome to come on your own or bring someone with you.','im2.jpg',btn('uyo','Plan Your Visit'))+section('Before you come',faq(('Where do I go?',address+'.'),('Which service should I attend?','Choose the time that works for you, 7:00 AM or 9:00 AM on Sunday.'),('How can I meet people?',link(group,'Ask about a small group')+' or introduce yourself after service.'))))
-page(faith,'Our Beliefs',banner('Our beliefs','We believe in Jesus Christ as Saviour. We teach the Bible so believers can grow in faith and put God’s Word into practice.','speaker10.jpg',btn('media','Explore Messages'))+section('Our Pentecostal faith','<p>Prayer, worship, and the work of the Holy Spirit are central to our life together. We believe God continues to work through signs and wonders.</p>'+btn('contact','Ask a Question')))
+page(faith,'Our Beliefs',banner('Our beliefs','We believe in Jesus Christ as Saviour. We teach the Bible so believers can grow in faith and put God’s Word into practice.','im1.jpg',btn('media','Explore Messages'))+section('Our Pentecostal faith','<p>Prayer, worship, and the work of the Holy Spirit are central to our life together. We believe God continues to work through signs and wonders.</p>'+btn('contact','Ask a Question')))
 page('giving','Giving',banner('Why give?','Giving is one way we worship God and care for our neighbours. Thank you for supporting the work of Fortress of Hope in Uyo.','im2.jpg',btn('giving/ways','Ways to Give'))+section('Questions about giving?',btn('giving/faq','Read the FAQ')))
 page('giving/ways','Ways to Give',section('Ways to give',grid([('uyo','In person','Ask the church team about giving at either Sunday service.'),(fb,'By bank transfer','Confirm current account details directly with the church before sending funds.'),('giving/faq','Giving FAQ','Read about giving safely and getting help.')])))
-page('giving/faq','Giving FAQ',section('Giving questions',faq(('Can I give on this site?','This website does not process payments. '+link('giving/ways','See ways to give.')),('How do I confirm bank details?','Check with the church in person or through our '+link(fb,'Facebook page')+'. Never share your PIN or verification codes.'),('Who can help with a past gift?',link('contact','Contact the church')+' privately with your question.'))))
+page('giving/faq','Giving FAQ',section('Giving questions',faq(('Can I give on this site?','Use the giving options currently available. '+link('giving/ways','See ways to give.')),('How do I confirm bank details?','Check with the church in person or through our '+link(fb,'Facebook page')+'. Never share your PIN or verification codes.'),('Who can help with a past gift?',link('contact','Contact the church')+' privately with your question.'))))
 messages=''
 for slug,title,day,img in [('triumph-of-love','The Triumph of Love',14,29),('victory-over-anxiety','Victory over Anxiety',8,2),('overcoming-fear','Overcoming Fear',1,10)]:
     route = 'media/'+slug
     date = f'{day} February 2026'
-    image = f'speaker{img}.jpg'
+    image = {2:'im1.jpg',10:'img5.jpg',29:'im2.jpg'}[img]
     messages += link(route,f'<img src="@@{image}" alt=""><strong>{title}</strong>{date}','message')
-    page(route,title,banner(title,date+' · Rev. Prince &amp; Dr Mrs Everlyn Amba',image,btn(videos,'Browse Facebook Videos')+btn('media/messages','All Messages'))+section('Looking for this message?',f'<p>Search the church’s Facebook videos for “{title}” or ask the church for the recording from {date}.</p>'+btn(fb,'Ask the Church')))
+    page(route,title,banner(title,date+' · Rev. Prince &amp; Dr Mrs Evelyn Amba',image,btn(videos,'Browse Facebook Videos')+btn('media/messages','All Messages'))+section('Looking for this message?',f'<p>Search the church’s Facebook videos for “{title}” or ask the church for the recording from {date}.</p>'+btn(fb,'Ask the Church')))
 archive = '''<form role="search"><input type="search" aria-label="Search messages" placeholder="Search by title or date"><button class="btn">Search</button></form><p role="status"></p><div class="grid">'''+messages+'</div>'
 page('media','Media',section('Search Fortress of Hope Messages',archive+btn('media/messages','View All Messages'))+section('More from Fortress',grid([('worship','Worship','Sing and pray with us.'),('media/highlights','Church Highlights','Watch moments from our services.'),('online','Online Services','Find our broadcasts.')])))
 page('media/messages','Messages',section('Messages',archive+btn(videos,'Facebook Video Library')))
@@ -105,9 +105,40 @@ page('ministries','Ministries',section('Ministries',grid(ministries)))
 for route,title,desc in ministries+[(prayer,'Ask for Prayer','We would love to pray with you. Send a private message to the church or speak to us after a Sunday service.')]:
     prompt={prayer:'Share only what you feel comfortable sharing. You can simply ask for prayer without giving personal details.',new:'Let us know if you’re planning a visit or would like to attend the next new members class.',group:'Tell us which part of Uyo you live in and what days work best for you. Ask about a group near you.', 'missions':'Ask about upcoming community projects and how to volunteer.', 'serve':'Send the team your interests and availability to find out where help is needed.'}.get(route,'Ask the church for the next meeting time and how to take part.')
     page(route,title,banner(title,desc,'im2.jpg' if route!=prayer else 'im4.jpg',btn('uyo','Visit in Person'))+section('Connect with us','<p>'+prompt+'</p>'+btn(fb,'Contact Us on Facebook')+btn('ministries','All Ministries')))
-page('events','Events',section('Life at Fortress','<p>Check our Facebook page for upcoming dates and registration details.</p>'+faq(('Convention','Gather for worship, prayer, and encouragement.'),('Family Sunday Picnic','Join the church family for food and games after service.'),('New Members Class','Learn our story, beliefs, and ways to serve. '+link(new,'Introduce yourself.')),('Maturity Class','Ask about class times and enrolment.'))+btn(fb,'Church Updates')))
 page('contact','Contact Us',section('How can we help?',grid([(prayer,'Prayer','Ask for prayer.'),('uyo','Visit in person',address),('giving/faq','Giving','Get help with giving.'),('events','Events','Explore classes and gatherings.'),(fb,'Facebook','Message the church directly.'),(tt,'TikTok','Follow Fortress Commission.')])))
 
+eventblock = """<section class="wrap programme"><div class="eyeline">Gather with us</div><h2>What’s happening at Fortress</h2>
+<div id="events-list" class="programme-list">
+<article><h3>Christmas Carol</h3><p>Wednesday 16 December 2026 · 5:00 pm WAT</p></article>
+<article><h3>Cross Over Service</h3><p>Thursday 31 December 2026 · 9:00 pm WAT</p></article>
+</div>"""+btn('uyo','Get directions')+btn('events','All events')+'</section>'
+portraits = """<section class="wrap"><div class="eyeline">Our pastors</div><h2>Rev. Prince &amp; Dr Mrs Evelyn Amba</h2>
+<div class="leaders"><article><img data-portrait="0" src="/im2.jpg" alt=""><h3>Rev. Prince Amba</h3><p>Explore Rev. Prince’s teaching ministry and watch messages from Fortress of Hope in Uyo.</p>"""+btn(youtube,'Visit YouTube')+"""</article><article><img data-portrait="1" src="/img5.jpg" alt=""><h3>Dr Mrs Evelyn Amba</h3><p>Join Dr Mrs Evelyn in prayer and worship with the Fortress of Hope church family.</p>"""+btn(prayer,'Ask for Prayer')+'</article></div></section>'
+page('pastors','Our Pastors',portraits+nextblock)
+page('gallery','Church Gallery',section('Life at Fortress','''<p>Worship, prayer and fellowship in Uyo.</p><div id="gallery" class="pictures"></div>''')+section('Service highlights','<video controls playsinline preload="none" poster="/im4.jpg" src="/Site.mp4"></video>'))
+page('devotionals','Daily Devotional',section('Today’s devotional','<article id="reading"></article>'+btn('media','Explore messages')))
+page('testimonies','Testimonies',section('Stories of faith','<div id="stories"><p>How has God been at work in your life? Share your story with the pastoral team.</p></div>'+btn(fb,'Contact the church')))
+page('events','Events',eventblock.replace(btn('events','All events'),'')+section('Weekly worship','<p>Sundays at 7:00 am and 9:00 am WAT, opposite NDLEA, Ibiaku, Nwaniba Road, Uyo.</p>'+btn('online','Watch Live')))
+def extend(slug,extra):
+    title,body=pages[slug]
+    page(slug,title,body+extra)
+for route,kind,label in [(prayer,'Prayer','Send a prayer request'),(new,'Membership','Register your interest in membership'),('testimonies','Testimony','Send a testimony for review')]:
+    extend(route,section(label,f'''<form class="stack" data-request="{kind}" hidden method="post">
+    <label>Name<input name="name" maxlength="80" {"required" if kind!="Prayer" else ""}></label>
+    <label>Email or phone{" (optional)" if kind=="Prayer" else ""}<input name="contact" maxlength="150" {"required" if kind!="Prayer" else ""}></label>
+    <label>Message<textarea name="message" maxlength="1800" required></textarea></label>
+    <label><input type="checkbox" name="consent" required> I agree to share this privately with the pastoral team and administrators for follow-up. Requests are kept for up to 30 days. Publication requires separate permission.</label>
+    <button class="btn">Send privately</button><p role="status"></p></form><p class="fallback">Please speak to the church team at a Sunday service for personal follow-up.</p>'''))
+extend('giving/ways',section('Tithes, offerings and special gifts','''<p id="bank"></p><p class="gift-note">Please confirm transfer details with the church before giving.</p>
+<form class="stack" id="gift" hidden method="post">
+<label>Gift type<select name="category"><option>Tithe</option><option>Offering</option><option>Special donation</option></select></label>
+<label>Amount in naira<input name="naira" required type="number" min="100" max="10000000" step="1"></label>
+<label>Email for receipt<input type="email" name="email" required></label><button class="btn">Continue to Paystack</button></form>
+<div role="status" id="receipt"></div>'''))
+extend(about,portraits)
+extend('',section('Explore Fortress',grid([('pastors','Our pastors','Meet Rev. Prince and Dr Mrs Evelyn Amba.'),('gallery','Church gallery','See our church family in worship.'),('devotionals','Daily devotional','Take a moment to read and pray.')])))
+
+pages['']=(pages[''][0],pages[''][1].replace('<section class="banner center"',eventblock+'<section class="banner center"'))
 for slug,(title,body) in pages.items():
     sub=''
     for items in tabs:
@@ -120,7 +151,10 @@ for slug,(title,body) in pages.items():
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)}{' | Fortress of Hope Gospel Centre' if slug else ''}</title>
 <link rel="stylesheet" href="@@styles.css">
-<script defer src="@@app.js"></script></head>
+<meta name="description" content="{escape(title)} · Fortress of Hope Gospel Centre, Ibiaku, Nwaniba Road, Uyo. Join us on Sundays at 7 am and 9 am WAT.">
+<link rel="canonical" href="https://fortress-of-hope-gospel-center.vercel.app/{slug+'/' if slug else ''}">
+<meta property="og:title" content="{escape(title)}"><meta property="og:image" content="https://fortress-of-hope-gospel-center.vercel.app/im2.jpg">
+<script defer src="@@app.js"></script><script defer src="@@church.js"></script></head>
 <body>{header}{sub}
 <main>{body}</main>
 {footer}</body></html>'''
@@ -129,3 +163,7 @@ for slug,(title,body) in pages.items():
     Path(slug).mkdir(exist_ok=True,parents=True)
     (Path(slug)/'index.html').write_text(html.replace('@@',root).replace('><','>\n<'))
 print(len(pages),'pages')
+
+base='https://fortress-of-hope-gospel-center.vercel.app/'
+Path('sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+base+(slug+'/' if slug else '')+'</loc></url>' for slug in pages)+'</urlset>')
+Path('robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /dashboard/\nDisallow: /api/\nSitemap: '+base+'sitemap.xml\n')

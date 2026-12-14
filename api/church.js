@@ -1,0 +1,63 @@
+const {redis}=require('../lib/media');
+const {prefix,content,validate,role,clean,image,save,adminEnabled,hash,randomBytes}=require('../lib/church');
+module.exports=async(req,res)=>{
+  res.setHeader('Cache-Control','private, no-store');
+  const fail=(status,error)=>res.status(status).json({error});
+  const staffKey=prefix+'staff';
+  try {
+    if(req.method==='GET'){
+      const data=await content();
+      res.setHeader('Cache-Control','public, max-age=10, s-maxage=30');
+      const {WHATSAPP_NUMBER,BANK_NAME,BANK_ACCOUNT,BANK_HOLDER,PAYSTACK_SECRET_KEY}=process.env;
+      return res.json({...data,whatsapp:/^[1-9]\d{7,14}$/.test(WHATSAPP_NUMBER||'')?WHATSAPP_NUMBER:'',
+        bank:BANK_NAME&&BANK_HOLDER&&/^\d{10}$/.test(BANK_ACCOUNT||'')?[BANK_NAME,BANK_HOLDER,BANK_ACCOUNT]:null,
+        payments:/^sk_live_[a-z0-9]+$/i.test(PAYSTACK_SECRET_KEY||''),inbox:adminEnabled()});
+    }
+    if(req.method!=='POST')return fail(405,'Invalid method');
+    const who=await role(req.headers.authorization);
+    if(!who)return fail(401,'Invalid staff key.');
+    const b=req.body||{};
+    if(b.action==='open')return res.json({role:who,content:['admin','media'].includes(who)?await content():null});
+    if(['admin','media'].includes(who)){
+      if(b.action==='publish'){
+        let data;
+        try{data=validate(b.data);}catch{return fail(400,'Check each title, date, photo and description.');}
+        if(!await save(data))return fail(409,'Another editor published changes. Reload before editing.');
+        return res.json(data);
+      }
+      if(b.action==='photo'){
+        const raw=b.photo;
+        if(typeof raw!=='string'||raw.length>950000||!/^data:image\/jpeg;base64,\/9j\//.test(raw))return fail(400,'Select a JPEG under 690 KB.');
+        const id=hash(raw);
+        await redis('SET',prefix+'photo:'+id,raw);
+        return res.json({id});
+      }
+    }
+    if(['admin','care'].includes(who)&&adminEnabled()){
+      if(b.action==='inbox'){
+        const keys=await redis('ZREVRANGEBYSCORE',prefix+'inbox','+inf',Date.now()-30*86400000,'LIMIT',0,100);
+        const rows=keys.length?await redis('MGET',...keys.map(k=>prefix+'note:'+k)):[];
+        return res.json(rows.filter(Boolean).map(x=>JSON.parse(x)));
+      }
+      if(b.action==='remove'&&/^[a-f0-9]{32}$/.test(b.id)){
+        await redis('DEL',prefix+'note:'+b.id);
+        await redis('ZREM',prefix+'inbox',b.id);
+        return res.json({ok:true});
+      }
+    }
+    if(who!=='admin')return fail(403,'Access denied.');
+    if(b.action==='staff')return res.json((await redis('HVALS',staffKey)).map(x=>JSON.parse(x)));
+    if(b.action==='invite'&&['media','care'].includes(b.role)&&typeof b.name==='string'&&b.name.trim()&&b.name.length<=60){
+      const key=randomBytes(32).toString('hex');
+      const id=randomBytes(16).toString('hex');
+      await redis('HSET',staffKey,hash('Bearer '+key),JSON.stringify({id,name:clean(b.name),role:b.role}));
+      return res.json({key});
+    }
+    if(b.action==='revoke'){
+      const records=await redis('HGETALL',staffKey);
+      for(let i=0;i<records.length;i+=2)if(JSON.parse(records[i+1]).id===b.id)await redis('HDEL',staffKey,records[i]);
+      return res.json({ok:true});
+    }
+    return fail(400,'Unknown action.');
+  } catch {return fail(503,'Storage unavailable. Try again.');}
+};
