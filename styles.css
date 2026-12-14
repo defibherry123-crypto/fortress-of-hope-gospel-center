@@ -6,7 +6,7 @@ a{color:var(--primary);text-decoration:none}
 a:hover{text-decoration:underline}
 button,input{font:inherit;color:inherit;background:none;border:0}
 button,summary{cursor:pointer}
-header,nav,.brand,#menu,.strip,.card,aside,.btn,form{display:flex;align-items:center}
+header,nav,.brand,#menu,.strip,.card,aside,.btn,form[role=search]{display:flex;align-items:center}
 header{padding:0 var(--edge);height:82px;gap:4vw;background:white;position:sticky;top:0;z-index:4;box-shadow:0 2px 12px #071d4412}
 .brand{font-size:20px;letter-spacing:-1px;font-weight:800;line-height:1.2;gap:10px;white-space:nowrap;color:var(--navy)}
 .brand img{width:39px;filter:brightness(0) saturate(100%) invert(19%) sepia(66%) saturate(2009%) hue-rotate(209deg)}
@@ -63,7 +63,7 @@ p{margin:18px auto;max-width:640px}
 hr{border:0;border-top:1px solid #ddd;margin:30px 0}
 .wrap video{width:min(100%,910px);margin-top:32px}
 .times{font-weight:800;font-size:30px;color:var(--primary)}
-form{margin:34px auto;max-width:650px;border:1px solid #b5c1d8;padding:6px;border-radius:40px}
+form[role=search]{margin:34px auto;max-width:650px;border:1px solid #b5c1d8;padding:6px;border-radius:40px}
 input{min-width:0;flex:1;padding:8px 18px}
 form button.btn{margin:0}
 details{text-align:left;border-bottom:1px solid #d1d9ea;margin:auto;max-width:720px;padding:20px 0}
@@ -149,10 +149,39 @@ header nav a.on-air{color:#bc1835}
 .pictures img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}
 #reading,blockquote{max-width:700px;margin:34px auto;white-space:pre-wrap}
 .announcement{background:var(--navy);color:white;text-align:center;padding:14px var(--edge)}
-.stack:not([hidden]){display:grid;text-align:left;gap:20px;padding:24px;border-radius:18px}
-.stack label,.stack input:not([type=checkbox]),.stack select,.stack textarea{display:block;width:100%;min-width:0}
-.stack input:not([type=checkbox]),.stack select,.stack textarea{border:1px solid #bbc6d9;border-radius:8px;padding:12px;font:inherit;margin-top:6px}
-.stack textarea{min-height:130px}
+[hidden]{display:none!important}
+.stack{display:grid;gap:22px;grid-template-columns:minmax(0,1fr);text-align:left;margin:30px auto 0;max-width:700px;background:white;padding:clamp(20px,4vw,40px);border-radius:20px;box-shadow:0 10px 40px #17396210}
+.stack .identity{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.stack label{display:block;font-size:15px;font-weight:750;min-width:0}
+.identity span{font-size:12px;font-weight:500;color:#53617b}
+.stack input:not([type=checkbox]),.stack select,.stack textarea{display:block;width:100%;min-width:0;border:1px solid #c4cfde;border-radius:10px;padding:12px;font:500 16px/1.5 Manrope,Arial,sans-serif;margin-top:7px;background:#fbfcff;color:var(--ink)}
+.stack textarea{resize:vertical;min-height:135px}
+.stack :is(input,textarea,select):focus-visible{outline:3px solid #bfdbfe;border-color:var(--primary)}
+.stack .permission{display:flex;align-items:flex-start;gap:12px;font-size:14px;font-weight:500;color:#475569}
+.permission input{flex:none;width:19px;height:19px;margin:2px 0 0;accent-color:var(--primary)}
+.stack [role=status]{margin:0;color:var(--navy)}
+.stack [role=status]:empty{display:none}
+.stack button{justify-self:start}
+.prayer-page{background:#f1f6fc;padding:clamp(28px,5vw,82px) var(--edge)}
+.prayer-panel{display:grid;grid-template-columns:40% minmax(0,1fr);max-width:1160px;margin:auto;border-radius:24px;background:white;box-shadow:0 14px 55px #132f6914;overflow:hidden}
+.prayer-art{display:flex;align-items:end;padding:clamp(24px,3vw,48px);background:linear-gradient(180deg,#08194415 20%,#061b4bf7 88%,#061b4b 100%),url(/photos/together.jpg) 49% center/cover;color:white}
+.prayer-art p{font-size:clamp(24px,2.1vw,34px);font-weight:750;line-height:1.2;letter-spacing:-.04em;margin:0 0 10px}
+.prayer-art span{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.prayer-body{padding:clamp(26px,4vw,62px)}
+.prayer-body h1{font-size:clamp(36px,3.6vw,56px);color:#102451}
+.prayer-body p{color:#4b5d75;margin:14px 0 20px}
+.prayer-body h2{font-size:22px;letter-spacing:-.025em}
+.prayer-body .stack{box-shadow:none;padding:0}
+.prayer-body .fallback>div{border-top:1px solid #dde5ef;padding-top:24px;margin-top:26px}
+.prayer-body .fallback p{font-size:16px;margin:8px 0 16px}
+.prayer-body a{font-weight:800;font-size:15px;margin:0}
+@media(max-width:850px){
+.prayer-panel{grid-template-columns:minmax(0,1fr)}
+.prayer-art{min-height:clamp(210px,55vw,330px);background-position:50% 26%}
+.prayer-body{padding:26px 20px}
+.stack .identity{grid-template-columns:100%}
+.stack button{width:100%}
+}
 #receipt,article,.announcement,blockquote{overflow-wrap:anywhere}
 @media(max-width:760px){.programme-list,.leaders{grid-template-columns:1fr}.stack:not([hidden]){grid-template-columns:100%}}
 @media print{body:has(#receipt) :is(header,footer,aside,nav,.grid,.stack,button,h2,.gift-note,#bank){display:none!important}}

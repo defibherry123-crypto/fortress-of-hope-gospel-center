@@ -90,15 +90,19 @@
 <section class="wrap">
 <h2>Send a testimony for review</h2>
 <form class="stack" data-request="Testimony" hidden method="post">
-    <label>Name<input name="name" maxlength="80" required>
+    <div class="identity">
+<label>Name <input name="name" autocomplete="name" maxlength="80" required>
 </label>
-    <label>Email or phone<input name="contact" maxlength="150" required>
+    <label>Email or phone <input name="contact" maxlength="150" required>
 </label>
-    <label>Message<textarea name="message" maxlength="1800" required>
+</div>
+    <label>Share your testimony<textarea name="message" rows="5" maxlength="1800" required>
 </textarea>
 </label>
-    <label>
-<input type="checkbox" name="consent" required> I agree to share this privately with the pastoral team and administrators for follow-up. Requests are kept for up to 30 days. Publication requires separate permission.</label>
+    <label class="permission">
+<input type="checkbox" name="consent" required>
+<span>I agree to share this message privately with the pastoral team and administrators for follow-up. They keep it for up to 30 days and need my permission to publish it.</span>
+</label>
     <button class="btn">Send privately</button>
 <p role="status">
 </p>

@@ -123,12 +123,26 @@ def extend(slug,extra):
     title,body=pages[slug]
     page(slug,title,body+extra)
 for route,kind,label in [(prayer,'Prayer','Send a prayer request'),(new,'Membership','Register your interest in membership'),('testimonies','Testimony','Send a testimony for review')]:
-    extend(route,section(label,f'''<form class="stack" data-request="{kind}" hidden method="post">
-    <label>Name<input name="name" maxlength="80" {"required" if kind!="Prayer" else ""}></label>
-    <label>Email or phone{" (optional)" if kind=="Prayer" else ""}<input name="contact" maxlength="150" {"required" if kind!="Prayer" else ""}></label>
-    <label>Message<textarea name="message" maxlength="1800" required></textarea></label>
-    <label><input type="checkbox" name="consent" required> I agree to share this privately with the pastoral team and administrators for follow-up. Requests are kept for up to 30 days. Publication requires separate permission.</label>
-    <button class="btn">Send privately</button><p role="status"></p></form><p class="fallback">Please speak to the church team at a Sunday service for personal follow-up.</p>'''))
+    optional = '<span>Optional</span>' if kind=='Prayer' else ''
+    required = '' if optional else 'required'
+    question={'Prayer':'How can we pray for you?', 'Membership':'How can we help you get connected?', 'Testimony':'Share your testimony'}[kind]
+    form=f'''<form class="stack" data-request="{kind}" hidden method="post">
+    <div class="identity"><label>Name {optional}<input name="name" autocomplete="name" maxlength="80" {required}></label>
+    <label>Email or phone {optional}<input name="contact" maxlength="150" {required}></label></div>
+    <label>{question}<textarea name="message" rows="5" maxlength="1800" required></textarea></label>
+    <label class="permission"><input type="checkbox" name="consent" required><span>I agree to share this message privately with the pastoral team and administrators for follow-up. They keep it for up to 30 days and need my permission to publish it.</span></label>
+    <button class="btn">Send privately</button><p role="status"></p></form>'''
+    if kind=='Prayer':
+        page(route,label,f'''<section class="prayer-page"><div class="prayer-panel">
+        <div class="prayer-art"><div><p>“Pray one for another.”</p><span>James 5:16 · KJV</span></div></div>
+        <div class="prayer-body"><div class="eyeline">Prayer &amp; care</div><h1>Let us pray with you.</h1>
+        <p>Share as much or as little as you feel comfortable with. A simple “Please pray for me” is enough.</p>
+        {form}<div class="fallback">
+        <div><h2>Send a private message</h2><p>Open our church’s Facebook page and choose Message to send your request privately.</p>{btn(fb,'Open Facebook ↗')}</div>
+        <div><h2>Pray with us in person</h2><p>Speak with the pastoral team after either Sunday service in Uyo, at 7:00 am or 9:00 am.</p>{link('uyo','Service times and directions →')}</div></div>
+        </div></div></section>''')
+    else:
+        extend(route,section(label,form+'<p class="fallback">Please speak to the church team at a Sunday service for personal follow-up.</p>'))
 extend('giving/ways',section('Tithes, offerings and special gifts','''<p id="bank"></p><p class="gift-note">Please confirm transfer details with the church before giving.</p>
 <form class="stack" id="gift" hidden method="post">
 <label>Gift type<select name="category"><option>Tithe</option><option>Offering</option><option>Special donation</option></select></label>
