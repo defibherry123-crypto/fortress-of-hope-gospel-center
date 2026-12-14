@@ -24,7 +24,11 @@ tabs = [
 groups = [('Ways to Connect',[(new,'New Here?'),('ministries','Ministries'),('youth','Youth'),('adults','Adults'),(group,'Small Groups'),('missions','Outreach'),('serve','Start Serving'),('events','Events')]),
  ('About Us',tabs[0]+[('uyo','Service Times'),('contact','Contact Us')]),
  ('Watch & Grow',[('online','Attend Online'),('media/messages','Messages'),('media/highlights','Church Highlights'),('worship','Worship'),('nextsteps','Next Steps'),(prayer,'Ask for Prayer'),('giving','Give')])]
+def logo(name):
+    return f'<img class="social-logo" src="@@{name.lower()}.svg" alt="{name}" width="30" height="30">'
 def link(url,label,cl=''):
+    if label in ('Facebook','TikTok'):
+        cl, label = 'social', logo(label)
     href = url if url.startswith('https:') else '@@'+url+('/' if url else '')
     return f'<a class="{cl}" href="{href}">{label}</a>'
 def btn(url,label):
@@ -34,7 +38,7 @@ def links(items):
 def faq(*items):
     return ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in items)
 def grid(items):
-    return '<div class="grid">'+''.join(link(u,f'<strong>{t}</strong><span>{s}</span>','card') for u,t,s in items)+'</div>'
+    return '<div class="grid">'+''.join(link(u,f'<strong>{logo(t) if t in ("Facebook","TikTok") else t}</strong><span>{s}</span>','card') for u,t,s in items)+'</div>'
 brand = link('','<img src="@@Logo.png" alt=""><span>Fortress of Hope<small>Gospel Centre</small></span>','brand')
 drawer = ''.join(f'<div><h3>{name}</h3>{links(items)}</div>' for name,items in groups)
 header = f'''<header>{brand}<nav>{links(nav)}</nav><button id="menu" aria-haspopup="dialog"><i></i> Menu</button></header>

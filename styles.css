@@ -114,3 +114,6 @@ footer div:first-child{grid-column:1/-1}
 .panel{padding:56px 25px 28px}
 .btn{padding:13px 19px}
 }
+.social{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;margin-right:4px}
+.social-logo{display:block}
+.social:hover,.social:focus-visible{background:#dcecff}
