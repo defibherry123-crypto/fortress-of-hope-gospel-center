@@ -69,26 +69,18 @@ page('','Fortress of Hope Gospel Centre | Uyo',f'''
 page('nextsteps','Next Steps',nextblock)
 page('locations','Locations',section('Join us in Uyo or online',f'''<div class="pair"><img src="@@im1.jpg" alt="Our Uyo auditorium"><div><h3>Uyo, Akwa Ibom</h3><p>{address}</p>{btn('uyo','Service Times & Directions')}<hr><h3>Fortress Online</h3><p>Watch our services on Facebook.</p>{btn('online','Watch Live')}</div></div>'''))
 page('uyo','Uyo',banner('Uyo, Nigeria',address,'im1.jpg',btn(maps,'Get Directions'))+section('Sunday service times','<p>All times are West Africa Time (UTC+1).</p><div class="times">7:00 AM &nbsp; / &nbsp; 9:00 AM</div>'+btn(visit,'What to Expect')+btn('events','Events in Uyo'))+nextblock)
-# Set this to the public video ID for each Facebook broadcast.
-facebook_video_id = ''
+youtube = 'https://www.youtube.com/@rev.princeamba1506'
 live_url = fb + '/live/'
-if facebook_video_id:
-    from urllib.parse import quote
-    if not facebook_video_id.isdecimal():
-        raise ValueError('Expected a numeric public Facebook video ID')
-    live_url = videos + facebook_video_id + '/'
-    embed = 'https://www.facebook.com/plugins/video.php?show_text=false&amp;width=960&amp;href=' + quote(live_url, safe='')
-    player = f'<iframe title="Fortress of Hope Sunday service" src="{embed}" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>'
-else:
-    player = f'''<div class="waiting"><img src="@@Logo.png" alt="">
-    <h2>Join us for worship</h2>
-    <p>No broadcast is scheduled in this player yet. Check our Facebook page for the latest service.</p>
-    {btn(live_url,'Watch on Facebook')}</div>'''
+player = '''<div class="waiting"><img src="@@Logo.png" alt="">
+<h2>Join us for worship</h2>
+<p id="service-time">Watch our Sunday broadcast here when we’re live on YouTube.</p>
+<button class="btn" id="watch" hidden>Open YouTube player</button>
+<noscript>Use the links below to watch.</noscript></div>'''
 page('online','Watch Live',f'''<section class="stream">
 <h1>Fortress of Hope Online</h1>
 <p>Sunday services at 7:00 AM and 9:00 AM WAT · Uyo, Nigeria</p>
 <div class="screen">{player}</div>
-<div class="options">{link(live_url,'Open Facebook Live')} {link(videos,'Past Services')} {link(prayer,'Ask for Prayer')}</div>
+<div class="options">{link(youtube+'/live','YouTube Live')} {link(live_url,'Facebook Live')} {link(videos,'Past Services')} {link(prayer,'Ask for Prayer')}</div>
 </section>'''+nextblock)
 page(about,'Who We Are',banner('Who we are','We are a Bible-based Pentecostal church in Uyo. Our mission is to help people of every race and background know Jesus Christ as Saviour and grow in faith through the teaching of God’s Word, with signs and wonders.','img5.jpg',btn(faith,'Our Beliefs')+btn(visit,'What to Expect'))+section('Our vision','<p>We draw on Pentecostal and charismatic traditions to serve the whole person in today’s world.</p>'+btn('ministries','Explore Ministries'))+nextblock)
 page(visit,'What to Expect',banner('Your first Sunday','Come to either service for music, prayer, and teaching from the Bible. You’re welcome to come on your own or bring someone with you.','im2.jpg',btn('uyo','Plan Your Visit'))+section('Before you come',faq(('Where do I go?',address+'.'),('Which service should I attend?','Choose the time that works for you, 7:00 AM or 9:00 AM on Sunday.'),('How can I meet people?',link(group,'Ask about a small group')+' or introduce yourself after service.'))))

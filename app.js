@@ -35,3 +35,52 @@ if (search) {
   search.oninput = filter;
   search.form.onsubmit = e => { e.preventDefault(); filter(); };
 }
+
+const screenBox = document.querySelector('.screen');
+const watch = document.querySelector('#watch');
+const serviceTime = document.querySelector('#service-time');
+function countdown() {
+  // Uyo observes UTC+1 throughout the year.
+  const now = Date.now();
+  const sunday = new Date(now + 3600000);
+  sunday.setUTCDate(sunday.getUTCDate() - sunday.getUTCDay());
+  const next = [6,8,174].map(hour => new Date(sunday).setUTCHours(hour,0,0,0)).find(time => time > now);
+  const minutes = Math.ceil((next-now)/60000);
+  serviceTime.textContent = 'Next scheduled service in ' + Math.floor(minutes/1440) + 'd ' +
+    Math.floor(minutes/60)%24 + 'h ' + minutes%60 + 'm';
+}
+function showStream(path) {
+  const frame = document.createElement('iframe');
+  frame.title = 'Fortress of Hope livestream';
+  frame.allowFullscreen = true;
+  frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+  frame.src = 'https://www.youtube.com/embed/' + path;
+  screenBox.replaceChildren(frame);
+}
+async function checkLive() {
+  if (document.hidden) return;
+  try {
+    const {channel,video} = await (await fetch('/api/live')).json();
+    const active = /^[\w-]{11}$/.test(video || '');
+    document.querySelectorAll('nav a[href$="/online/"]').forEach(a => {
+      a.classList.toggle('on-air',active);
+      a.textContent = active ? '● Live Now' : 'Watch Live';
+    });
+    if (!screenBox) return;
+    if (active && screenBox.dataset.broadcast !== video) {
+      showStream(video);
+      screenBox.dataset.broadcast = video;
+    } else if (/^UC[\w-]{22}$/.test(channel || '')) {
+      watch.hidden = false;
+      watch.onclick = () => showStream('live_stream?channel=' + channel);
+    }
+  } catch { /* Direct broadcast links remain available. */ }
+}
+if (screenBox) {
+  countdown();
+  setInterval(countdown,30000);
+}
+if (screenBox || document.querySelector('#scene')) {
+  checkLive();
+  setInterval(checkLive,60000);
+}
