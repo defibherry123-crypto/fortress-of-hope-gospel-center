@@ -32,6 +32,26 @@ if (search) {
     }
     document.querySelector('[role=status]').textContent = count ? '' : 'No matching messages. Try a different title or date.';
   }
+  fetch('/api/media').then(r=>r.json()).then(({ready,sermons})=>{
+    if (!ready) return;
+    const grid = document.querySelector('[role=status] + .grid');
+    const cards = sermons.map(({title,date,url})=>{
+      const card=document.createElement('a');
+      card.className='message';
+      card.href=url;
+      const img=document.createElement('img');
+      img.src=grid.querySelector('a[href$="'+url.split('/').at(-2)+'/"] img')?.src || '/im2.jpg';
+      img.alt='';
+      const name=document.createElement('strong');
+      name.textContent=title;
+      const day=new Date(date+'T00:00:00Z').toLocaleDateString('en-GB',{dateStyle:'long',timeZone:'UTC'});
+      card.append(img,name,day);
+      return card;
+    });
+    grid.replaceChildren(...cards);
+    filter();
+    if(!cards.length) document.querySelector('[role=status]').textContent='No messages are listed yet.';
+  }).catch(()=>{}); // Keep the original archive when storage is offline.
   search.oninput = filter;
   search.form.onsubmit = e => { e.preventDefault(); filter(); };
 }
@@ -49,29 +69,37 @@ function countdown() {
   serviceTime.textContent = 'Next scheduled service in ' + Math.floor(minutes/1440) + 'd ' +
     Math.floor(minutes/60)%24 + 'h ' + minutes%60 + 'm';
 }
+const waiting=screenBox?.firstElementChild;
 function showStream(path) {
   const frame = document.createElement('iframe');
   frame.title = 'Fortress of Hope livestream';
   frame.allowFullscreen = true;
   frame.allow = 'autoplay; encrypted-media; picture-in-picture';
-  frame.src = 'https://www.youtube.com/embed/' + path;
+  frame.src = path.startsWith('https://www.facebook.com/watch/?v=')
+    ? 'https://www.facebook.com/plugins/video.php?show_text=false&width=960&href='+encodeURIComponent(path)
+    : 'https://www.youtube.com/embed/' + path;
   screenBox.replaceChildren(frame);
 }
 async function checkLive() {
   if (document.hidden) return;
   try {
-    const {channel,video} = await (await fetch('/api/live')).json();
-    const active = /^[\w-]{11}$/.test(video || '');
+    const {channel,video,mode,url} = await (await fetch('/api/live')).json();
+    const source = mode==='manual' ? (url.startsWith('https://www.facebook.com/') ? url : new URL(url).searchParams.get('v')) : video;
+    const active = /^[\w-]{11}$/.test(source || '') || /^https:\/\/www\.facebook\.com\/watch\/\?v=\d+$/.test(source);
     document.querySelectorAll('nav a[href$="/online/"]').forEach(a => {
       a.classList.toggle('on-air',active);
       a.textContent = active ? '● Live Now' : 'Watch Live';
     });
     if (!screenBox) return;
-    if (active && screenBox.dataset.broadcast !== video) {
-      showStream(video);
-      screenBox.dataset.broadcast = video;
-    } else if (/^UC[\w-]{22}$/.test(channel || '')) {
-      watch.hidden = false;
+    if (active) {
+      if (screenBox.dataset.broadcast !== source) showStream(source);
+      screenBox.dataset.broadcast = source;
+    } else {
+      if (screenBox.dataset.broadcast || mode==='offline') {
+        screenBox.replaceChildren(waiting);
+        delete screenBox.dataset.broadcast;
+      }
+      watch.hidden = !/^UC[\w-]{22}$/.test(channel || '');
       watch.onclick = () => showStream('live_stream?channel=' + channel);
     }
   } catch { /* Direct broadcast links remain available. */ }

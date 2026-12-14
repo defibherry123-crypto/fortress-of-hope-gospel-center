@@ -3,6 +3,8 @@ const channel = 'https://www.youtube.com/@rev.princeamba1506';
 module.exports = async function live(req, res) {
   res.setHeader('Cache-Control', 'public, max-age=10, s-maxage=45');
   try {
+    const {mode,url} = await require("../lib/media").read();
+    if (mode!=="auto") return res.json({mode,url});
     const read = async path => {
       const response = await fetch(channel + path, {signal: AbortSignal.timeout(5500)});
       if (!response.ok) throw Error('YouTube unavailable');

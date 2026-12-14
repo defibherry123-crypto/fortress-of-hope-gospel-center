@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Media team | Fortress of Hope</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="team.css">
+<script defer src="team.js"></script></head>
+<body><header><a href="/" class="brand"><img src="/Logo.png" alt=""><span>Fortress of Hope<small>Gospel Centre</small></span></a>
+<button hidden id="logout">Sign out</button></header>
+<main>
+<form id="login" method="post"><h1>Media team</h1>
+<p>Sign in to manage the livestream and sermon library.</p>
+<label>Staff access key<input type="password" id="key" required autocomplete="off"></label>
+<button class="btn">Sign in</button></form>
+<div id="editor" hidden>
+<h1>Media dashboard</h1>
+<p><a href="/online/" target="_blank" rel="noopener">Watch Live ↗</a> · <a href="/media/messages/" target="_blank" rel="noopener">Message library ↗</a></p>
+<section><h2>Livestream</h2>
+<label>What should visitors see?
+<select id="mode"><option value="manual">Feature a live video</option><option value="auto">Automatic YouTube detection</option><option value="offline">Countdown only</option></select></label>
+<div id="manual"><label>Public Facebook or YouTube video URL<input type="url" id="url" placeholder="https://www.facebook.com/…/videos/…"></label>
+<p>Open the broadcast and copy its full address. For Facebook, use a /videos/ link or watch/?v= link. Shared shortcuts won’t work. Never enter a stream key.</p>
+<p id="expiry"></p><label><input type="checkbox" id="restart"> Restart the four-hour window on publish</label></div>
+<p>When a featured stream expires, YouTube detection resumes. Select countdown only to stop the website player immediately after publishing. This does not stop vMix.</p></section>
+<section><h2>Sermon library</h2><p>Hidden listings are removed from search. Original videos and their direct links stay accessible.</p>
+<button id="add">+ Add sermon</button><div id="list"></div></section>
+<div class="bar"><button class="btn" id="save">Publish changes</button><span id="dirty"></span></div>
+</div>
+<p id="notice" role="status"></p>
+</main>
+<template id="row"><fieldset>
+<label>Sermon title<input required maxlength="120" class="title"></label>
+<label>Service date<input type="date" required class="date"></label>
+<label class="wide">Recording link<input required class="recording"></label>
+<label><input type="checkbox" class="visible"> Show in library</label><button class="remove">Remove listing</button>
+</fieldset></template></body></html>
