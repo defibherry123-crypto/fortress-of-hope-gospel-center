@@ -117,3 +117,12 @@ footer div:first-child{grid-column:1/-1}
 .social{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;margin-right:4px}
 .social-logo{display:block}
 .social:hover,.social:focus-visible{background:#dcecff}
+.stream{text-align:center;padding:52px var(--edge);color:white;background:linear-gradient(140deg,#1e3a8a,#041430 75%)}
+.stream h1{font-size:clamp(34px,4vw,56px)}
+.screen{max-width:960px;margin:30px auto;background:#020919;border-radius:16px;overflow:hidden}
+.screen iframe,.waiting{display:block;width:100%;aspect-ratio:16/9;border:0}
+.waiting{display:grid;place-items:center;align-content:center;padding:36px 6%;background:linear-gradient(#02163899,#021638ef),url(im2.jpg) center/cover}
+.waiting img{width:55px;margin-bottom:22px}
+.waiting p{max-width:440px}
+.options{display:flex;justify-content:center;flex-wrap:wrap;gap:14px 32px}
+.options a{color:white;font-weight:700;text-decoration:underline;text-underline-offset:5px}
