@@ -1,4 +1,5 @@
 'use strict';
+const pastor=document.body.classList.contains('pastor');
 const get = id => document.getElementById(id);
 let key='', version, dirty=false;
 const mode=get('mode'), list=get('list'), editor=get('editor');
@@ -54,7 +55,8 @@ get('login').onsubmit=async e=>{
   key=get('key').value.trim();
   get('key').value='';
   try {
-    const {role,content}=await church('open');
+    const {role,content}=await church(pastor?'pastor':'open');
+    if(role==='admin'&&!pastor)throw Error('Please sign in at /pastor/ with the pastor’s key.');
     if(role!=='care') {
       render(await request({action:'open'}));
       buildSite(content);
@@ -62,7 +64,7 @@ get('login').onsubmit=async e=>{
     get('login').hidden=true;
     get('tools').hidden=get('logout').hidden=false;
     get('role').textContent=({media:'Media editor',admin:'Administrator',care:'Pastoral care'})[role];
-    const allowed={media:['editor','site'],admin:['editor','site','care','staff'],care:['care']}[role];
+    const allowed={media:['editor','site'],admin:['overview','editor','site','care','staff'],care:['care']}[role];
     document.querySelectorAll('[data-pane]').forEach(b=>b.hidden=!allowed.includes(b.dataset.pane));
     if(location.hash==='#portraits' && allowed.includes('site')){
       switchTo('site');
@@ -87,7 +89,8 @@ get('save').onclick=async()=>{
   } catch(err){notice(err.message);}
   finally{editor.inert=false;}
 };
-fetch('/api/media').then(r=>r.json()).then(data=>{
+fetch(pastor?'/api/church':'/api/media').then(r=>r.json()).then(data=>{
+  if(pastor){if(!data.inbox&&!key)notice('Pastor access is awaiting activation by the site owner.');return;}
   if(!data.ready && !key)notice('Staff access is awaiting setup by the site owner.');
 }).catch(()=>notice('Could not check staff access. Try signing in.'));
 const church=(action,fields={})=>request({action,...fields},'/api/church');
@@ -97,7 +100,7 @@ function actionButton(title,handler){
   b.onclick=handler;
   return b;
 }
-function switchTo(id){
+function switchTo(id,refresh=true){
   if(dirty)return notice('Publish your changes or reload to discard them before switching sections.');
   document.querySelectorAll('[data-pane]').forEach(b=>{
     const active=b.dataset.pane===id;
@@ -106,8 +109,9 @@ function switchTo(id){
   });
   get('secret').textContent='';
   notice('');
+  if(id==='overview')overview();
   if(id==='site')loadPhotos();
-  if(id==='care')inbox();
+  if(id==='care'&&refresh)inbox();
   if(id==='staff')people();
 }
 document.querySelectorAll('[data-pane]').forEach(b=>b.onclick=()=>switchTo(b.dataset.pane));
@@ -208,22 +212,103 @@ get('publish').onclick=async()=>{
   catch(err){notice(err.message);}
   finally{get('site').inert=false;}
 };
-async function inbox(){
-  try{
-    const notes=await church('inbox');
-    get('notes').replaceChildren(...notes.map(note=>{
-      const row=el('article');
-      row.append(el('strong',note.type+' · '+new Date(note.time).toLocaleString()),el('p',note.name+' '+note.contact),el('p',note.message),
-        actionButton('Delete permanently',async()=>{
-          if(!confirm('Permanently delete this request?'))return;
-          try{await church('remove',{id:note.id});inbox();}catch(err){notice(err.message);}
-        }));
-      return row;
+let messages=[], offset=0, loading=false;
+const statuses=['New','Read','Follow up','Completed'];
+function showMessages(){
+  const query=get('query').value.toLowerCase().trim();
+  const topic=get('topic').value, progress=get('progress').value;
+  const selected=messages.filter(m=>(!topic||m.type===topic)&&(!progress||m.status===progress)&&
+    [m.name,m.contact,m.message].join(' ').toLowerCase().includes(query));
+  get('count').textContent=' · '+selected.length+' of '+messages.length+' loaded';
+  get('notes').replaceChildren(...selected.map(m=>{
+    const row=el('article'), title=el('strong',m.name||'Anonymous');
+    row.id='note-'+m.id;
+    const meta=el('p',m.type+' · '+stamp(m.time));
+    const text=el('p',m.message);
+    const contact=el('p',m.contact||'No contact details provided');
+    const address=m.contact.trim();
+    if(/^[\w.+-]+@[\w.-]+\.[a-z]+$/i.test(address)||/^\+?[\d ()-]{7,22}$/.test(address)){
+      const reply=el('a',address.includes('@')?'Email':'Call');
+      reply.href=address.includes('@')?'mailto:'+address:'tel:'+address.replace(/[ ()-]/g,'');
+      contact.append(' · ',reply);
+    }
+    const status=el('select');
+    status.setAttribute('aria-label','Progress for '+title.textContent);
+    for(const value of statuses)status.append(el('option',value));
+    status.value=m.status;
+    status.onchange=async()=>{
+      status.disabled=true;
+      try{
+        await church('status',{id:m.id,status:status.value});
+        m.status=status.value;showMessages();
+      }catch(err){status.value=m.status;notice(err.message);}
+      finally{status.disabled=false;}
+    };
+    row.append(meta,title,text,contact,status,actionButton('Delete permanently',async()=>{
+      if(!confirm('Permanently delete this request?'))return;
+      try{await church('remove',{id:m.id});await inbox();}catch(err){notice(err.message);}
     }));
-    if(!notes.length)get('notes').textContent='No new requests.';
-  }catch(err){notice(err.message);}
+
+    return row;
+  }));
+  if(!selected.length)get('notes').textContent=messages.length?'No matching requests.':'Your inbox is empty.';
+  if(!pastor)return;
+  const suffix=get('older').hidden?'':'+';
+  for(const [id,test] of [['newCount',m=>m.status==='New'],['prayerCount',m=>m.type==='Prayer'],['followCount',m=>m.status==='Follow up']]){
+    get(id).textContent=messages.filter(test).length+suffix;
+  }
+  get('recent').replaceChildren(...messages.slice(0,4).map(m=>actionButton(
+    m.type+' · '+(m.name||'Anonymous')+' · '+m.status+' · '+stamp(m.time),()=>openInbox('',m.id))));
+  if(!messages.length)get('recent').textContent='No requests yet.';
 }
-get('reload').onclick=inbox;
+function stamp(time){
+  return new Date(time).toLocaleString('en-GB',{timeZone:'Africa/Lagos',dateStyle:'medium',timeStyle:'short'})+' WAT';
+}
+async function inbox(append=false){
+  if(loading)return;
+  loading=true;
+  try{
+    const page=await church('inbox',{paged:true,offset:append?offset:0});
+    if(!append){messages=[];offset=0;}
+    offset+=50;
+    for(const item of page.items)if(!messages.some(m=>m.id===item.id))messages.push({status:'New',...item});
+    get('older').hidden=!page.more;
+    showMessages();
+  }catch(err){notice(err.message);}
+  finally{loading=false;}
+}
+get('reload').onclick=()=>inbox();
+get('older').onclick=()=>inbox(true);
+for(const id of ['query','topic','progress'])get(id).oninput=showMessages;
+function openInbox(filter,id){
+  get('topic').value=filter==='Prayer'?filter:'';
+  get('progress').value=statuses.includes(filter)?filter:'';
+  get('query').value='';
+  switchTo('care',false);
+  if(id){
+    showMessages();
+    get('note-'+id)?.scrollIntoView({block:'center'});
+    return;
+  }
+  showMessages();
+}
+function overview(){
+  get('officeDate').textContent=new Date().toLocaleDateString('en-GB',{timeZone:'Africa/Lagos',dateStyle:'full'});
+  const upcoming=Array.from(get('events').children).map(row=>({
+    title:row.querySelector('.title').value,date:new Date(row.querySelector('.date').value+':00+01:00')
+  })).filter(e=>e.date.getTime()>=Date.now()).sort((a,b)=>a.date-b.date);
+  get('calendar').replaceChildren(...upcoming.map(e=>el('p',e.title+' · '+stamp(e.date))));
+  if(!upcoming.length)get('calendar').textContent='No upcoming events scheduled.';
+  get('summary').textContent=mode.selectedOptions[0].textContent+' · '+list.querySelectorAll('.visible:checked').length+' listed sermons · '+get('devotionals').children.length+' devotionals · '+get('testimonies').children.length+' testimonies';
+  inbox();
+}
+if(pastor){
+  get('activities').onclick=()=>switchTo('site');
+  get('broadcast').onclick=()=>switchTo('editor');
+  get('allNotes').onclick=()=>openInbox('');
+  document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>openInbox(b.dataset.filter));
+  setInterval(()=>{if(key&&!document.hidden&&!get('overview').hidden)inbox();},60000);
+}
 async function people(){
   try{
     get('people').replaceChildren(...(await church('staff')).map(person=>{
@@ -268,3 +353,12 @@ async function loadPhotos(cursor='0'){
     if(!gallery.children.length&&next==='0')gallery.textContent='No saved photos found. Use the photo fields above.';
   }catch{if(!gallery.children.length)gallery.textContent='Could not load saved photos. Try opening Website again.';}
 }
+
+// Do not leave private requests on an unattended shared computer.
+let lastAction=Date.now();
+for(const event of ['keydown','pointerdown','scroll'])document.addEventListener(event,()=>lastAction=Date.now(),{passive:true});
+setInterval(()=>{
+  if(key && !get('tools').hidden && Date.now()-lastAction>=15*60*1000){
+    key='';dirty=false;document.body.replaceChildren();location.reload();
+  }
+},15000);

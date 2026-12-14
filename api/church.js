@@ -40,15 +40,33 @@ module.exports=async(req,res)=>{
         return res.json({id});
       }
     }
+    if(b.action==='pastor'){
+      if(who!=='admin')return fail(403,'Use the pastor’s private key for this dashboard.');
+      return res.json({role:who,content:await content()});
+    }
     if(['admin','care'].includes(who)&&adminEnabled()){
+      const canRead=note=>who==='admin'||['Prayer','Membership','Testimony'].includes(note.type);
       if(b.action==='inbox'){
-        const keys=await redis('ZREVRANGEBYSCORE',prefix+'inbox','+inf',Date.now()-30*86400000,'LIMIT',0,100);
-        const rows=keys.length?await redis('MGET',...keys.map(k=>prefix+'note:'+k)):[];
-        return res.json(rows.filter(Boolean).map(x=>JSON.parse(x)));
+        const now=Date.now();
+        const offset=Number.isSafeInteger(b.offset)&&b.offset>=0?b.offset:0;
+        const keys=await redis('ZREVRANGEBYSCORE',prefix+'inbox','+inf',now-30*86400000,'LIMIT',offset,51);
+        const rows=keys.length?await redis('MGET',...keys.slice(0,50).map(k=>prefix+'note:'+k)):[];
+        const items=rows.filter(Boolean).map(x=>JSON.parse(x)).filter(canRead);
+        return res.json(b.paged?{items,more:keys.length>50}:items);
       }
-      if(b.action==='remove'&&/^[a-f0-9]{32}$/.test(b.id)){
-        await redis('DEL',prefix+'note:'+b.id);
-        await redis('ZREM',prefix+'inbox',b.id);
+      if(['remove','status'].includes(b.action)&&/^[a-f0-9]{32}$/.test(b.id)){
+        const record=prefix+'note:'+b.id;
+        const raw=await redis('GET',record);
+        if(!raw||!canRead(JSON.parse(raw)))return fail(404,'Request unavailable.');
+        if(b.action==='status'){
+          if(!['New','Read','Follow up','Completed'].includes(b.status))return fail(400,'Invalid status.');
+          const updated=JSON.stringify({...JSON.parse(raw),status:b.status});
+          const result=await redis('EVAL',"if redis.call('GET',KEYS[1])~=ARGV[1] then return 0 end; redis.call('SET',KEYS[1],ARGV[2],'KEEPTTL'); return 1",1,record,raw,updated);
+          if(!result)return fail(409,'This request changed. Refresh the inbox.');
+        }else{
+          await redis('DEL',record);
+          await redis('ZREM',prefix+'inbox',b.id);
+        }
         return res.json({ok:true});
       }
     }

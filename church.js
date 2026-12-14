@@ -98,8 +98,8 @@ function display(data){
       const status=form.querySelector('[role=status]');
       try{
         const fields=Object.fromEntries(new FormData(form));
-        await send('/api/request',{...fields,type:form.dataset.request,consent:fields.consent==='on'});
-        form.reset();status.textContent='Thank you. Your message has been received privately.';
+        await send('/api/request',{...fields,type:fields.topic||form.dataset.request,consent:fields.consent==='on'});
+        form.reset();status.textContent=fields.topic==='Appointment'?'Your meeting request has been received. Please wait for confirmation.':'Thank you. Your message has been received privately.';
       }catch(err){status.textContent=err.message;}finally{button.disabled=false;}
     };
   });

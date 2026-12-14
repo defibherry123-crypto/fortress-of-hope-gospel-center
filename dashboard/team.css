@@ -30,3 +30,32 @@ article,#secret{overflow-wrap:anywhere;white-space:pre-wrap;padding:12px 0}
 #uploads img{width:100%;aspect-ratio:3/2;object-fit:contain}
 #uploads button{margin-right:12px;font-size:14px}
 #photoStatus{font-weight:700}
+.pastor main{width:min(1080px,92%)}
+.pastor #login{padding:40px;border-top:5px solid var(--primary);box-shadow:0 20px 60px #0d235116}
+.pastor #login:before{content:'FORTRESS OF HOPE';display:block;color:var(--primary);font-size:12px;letter-spacing:2px;font-weight:800;margin-bottom:16px}
+.office-hero{background:linear-gradient(90deg,#0a2256 15%,#102f74cb 54%,#11275322),url(/photos/together.jpg) right 28% / 60% auto no-repeat,#102f74;padding:36px;color:white;margin:24px 0;border-radius:19px}
+.office-hero p{color:#e3f3ff;margin:10px 0}
+.office-hero p:first-child{font-size:12px;font-weight:800;letter-spacing:2px}
+.office-hero h2{font-size:clamp(29px,4vw,46px)}
+.totals,.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.totals button{background:#fff;border:1px solid #dce4ef;border-radius:16px;text-align:left;padding:20px;color:#415574}
+.totals strong{display:block;color:var(--navy);font-size:34px}
+#recent,#calendar{margin:20px 0}
+#recent button{display:block;text-align:left;color:#21395b;border-bottom:1px solid #dce4ef;width:100%;overflow-wrap:anywhere}
+#notes article{border-top:1px solid #dce4ef;padding:22px 0}
+#notes article p{color:var(--ink);max-width:none}
+#notes article p:first-child,#count{font-size:14px;color:#526584}
+#notes article select{width:auto;display:inline-block;margin-right:24px}
+#notes article button{color:#a32339}
+#tools .switches{gap:12px 24px}
+#tools #role{font-size:14px;color:#506685}
+#tools .switches button:hover,#recent button:hover{color:#051a51;text-decoration:underline}
+@media(max-width:690px){
+.filters{grid-template-columns:1fr;gap:0}
+.office-hero{padding:20px;background-size:cover,cover}
+.totals{gap:6px}
+.totals button{font-size:13px;padding:14px 8px}
+.totals strong{font-size:26px}
+.pastor #login{padding:24px}
+#tools .switches{gap:4px 14px;font-size:14px}
+}

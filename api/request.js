@@ -6,7 +6,7 @@ module.exports=async(req,res)=>{
   let note;
   try{
     const {type,name,contact,message,consent}=req.body;
-    if(!['Prayer','Membership','Testimony'].includes(type)||consent!==true)throw Error();
+    if(!['Prayer','Membership','Testimony','Message','Appointment','Counselling'].includes(type)||consent!==true)throw Error();
     note={type,name:clean(name,80),contact:clean(contact,150),message:clean(message,1800),id:randomBytes(16).toString('hex'),time:Date.now()};
     if(!note.message||(type!=='Prayer'&&(!note.name||!note.contact)))throw Error();
   }catch{return res.status(400).json({error:'Check your details and consent.'});}

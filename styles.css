@@ -188,3 +188,4 @@ header nav a.on-air{color:#bc1835}
 .hero .btn{margin-top:22px}
 .hero .btn+.btn{background:white;color:var(--navy)}
 @media(max-width:560px){.hero .btn{font-size:13px;padding:12px;margin-right:4px}}
+#pastor-message{scroll-margin-top:110px}

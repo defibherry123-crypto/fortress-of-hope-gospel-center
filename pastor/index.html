@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Pastor’s office | Fortress of Hope</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/dashboard/team.css">
+<script defer src="/dashboard/team.js"></script></head>
+<body class="pastor"><header><a href="/" class="brand"><img src="/Logo.png" alt=""><span>Fortress of Hope<small>Gospel Centre</small></span></a>
+<button hidden id="logout">Sign out</button></header>
+<main>
+<form id="login" method="post"><h1>Pastor’s office</h1>
+<p>Sign in to read private requests, manage church activities and oversee the media team.</p>
+<label>Pastor’s private key<input type="password" id="key" required autocomplete="off"></label>
+<button class="btn">Sign in</button></form>
+<div id="tools" hidden><h1>Pastor’s office</h1>
+<p id="role"></p>
+<div class="switches"><button data-pane="overview">Overview</button><button data-pane="editor">Broadcast &amp; sermons</button><button data-pane="site">Website</button><button data-pane="care">Private inbox</button><button data-pane="staff">Staff</button></div></div>
+<div id="overview" hidden>
+<div class="office-hero"><div><p>FORTRESS OF HOPE · UYO</p><h2>Welcome, Pastor.</h2><p id="officeDate"></p></div></div>
+<div class="totals"><button data-filter="New">New requests<strong id="newCount">—</strong></button>
+<button data-filter="Prayer">Prayer requests<strong id="prayerCount">—</strong></button>
+<button data-filter="Follow up">Follow up<strong id="followCount">—</strong></button></div>
+<section><h2>Recent messages</h2><div id="recent"></div><button id="allNotes">Open private inbox →</button></section>
+<section><h2>Upcoming events</h2><div id="calendar"></div><button id="activities">Manage website &amp; events →</button></section>
+<section><h2>Church activity</h2><p id="summary"></p><button id="broadcast">Manage livestream &amp; sermons →</button></section>
+</div><div id="site" hidden>
+<section><h2>Church updates</h2>
+<label>Homepage announcement<textarea id="announcement" maxlength="350"></textarea></label>
+<h3>Featured photos</h3><p>Use landscape photos of the pastors. These also replace the default message thumbnails.</p><div id="portraits"></div>
+<button id="publishHere" class="btn">Publish website updates</button>
+<p id="photoStatus" role="status"></p>
+<h3>Previously uploaded photos</h3>
+<p>Choose a name under a saved photo to place it above, then publish.</p>
+<div id="uploads"></div><button id="more" hidden>Load more photos</button></section>
+<div id="collections"></div>
+<div class="bar"><button class="btn" id="publish">Publish website updates</button></div>
+</div>
+<section id="care" hidden><h2>Private inbox</h2><p>Requests expire after 30 days. Keep them confidential. Obtain written permission before sharing a testimony.</p><div class="filters">
+<label>Find requests<input type="search" id="query" placeholder="Name or message"></label>
+<label>Category<select id="topic"><option value="">All categories</option><option>Prayer</option><option>Message</option><option>Appointment</option><option>Counselling</option><option>Membership</option><option>Testimony</option></select></label>
+<label>Progress<select id="progress"><option value="">All statuses</option><option>New</option><option>Read</option><option>Follow up</option><option>Completed</option></select></label></div>
+<button id="reload">Refresh inbox</button><span id="count"></span><div id="notes"></div><button id="older" hidden>Load older requests</button></section>
+<section id="staff" hidden><h2>Staff access</h2><p>Media editors manage public content. Pastoral care staff can handle prayer requests, membership enquiries and testimonies. Direct messages, appointments and counselling requests stay in your office. Keys issued here can be revoked below. Existing hosting keys must be rotated in Vercel.</p><label>Staff name<input id="person" maxlength="60"></label><label>Permission<select id="permission"><option value="media">Media · website and broadcasts</option><option value="care">Pastoral care · prayer, membership and testimonies</option></select></label><button id="invite">Create staff key</button><p id="secret"></p><div id="people"></div></section>
+<div id="editor" hidden>
+
+<p><a href="/online/" target="_blank" rel="noopener">Watch Live ↗</a> · <a href="/media/messages/" target="_blank" rel="noopener">Message library ↗</a></p>
+<section><h2>Livestream</h2>
+<label>What should visitors see?
+<select id="mode"><option value="manual">Feature a live video</option><option value="auto">Automatic YouTube detection</option><option value="offline">Countdown only</option></select></label>
+<div id="manual"><label>Public Facebook or YouTube video URL<input type="url" id="url" placeholder="https://www.facebook.com/…/videos/…"></label>
+<p>Open the broadcast and copy its full address. For Facebook, use a /videos/ link or watch/?v= link. Shared shortcuts won’t work. Never enter a stream key.</p>
+<p id="expiry"></p><label><input type="checkbox" id="restart"> Restart the four-hour window on publish</label></div>
+<p>When a featured stream expires, YouTube detection resumes. Select countdown only to stop the website player immediately after publishing. This does not stop vMix.</p></section>
+<section><h2>Sermon library</h2><p>Hidden listings are removed from search. Original videos and their direct links stay accessible.</p>
+<button id="add">+ Add sermon</button><div id="list"></div></section>
+<div class="bar"><button class="btn" id="save">Publish changes</button><span id="dirty"></span></div>
+</div>
+<p id="notice" role="status"></p>
+</main>
+<template id="row"><fieldset>
+<label>Sermon title<input required maxlength="120" class="title"></label>
+<label>Service date<input type="date" required class="date"></label>
+<label class="wide">Recording link<input required class="recording"></label>
+<div class="thumbnail wide"></div><label><input type="checkbox" class="visible"> Show in library</label><button class="remove">Remove listing</button>
+</fieldset></template></body></html>

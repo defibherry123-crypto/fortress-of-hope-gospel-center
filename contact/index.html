@@ -82,6 +82,7 @@
 <main>
 <section class="wrap">
 <h2>How can we help?</h2>
+<a class="btn" href="#pastor-message">Write to the pastor</a>
 <div class="grid">
 <a class="card" href="../nextsteps/prayer/">
 <strong>Prayer</strong>
@@ -112,6 +113,34 @@
 <span>Follow Fortress Commission.</span>
 </a>
 </div>
+</section>
+<section class="wrap">
+<h2 id="pastor-message">Write to the pastor</h2>
+<form class="stack" data-request="Message" hidden method="post">
+    <label>How can the pastor help?<select name="topic">
+<option value="Message">Send a message</option>
+<option value="Appointment">Request a meeting</option>
+<option value="Counselling">Request counselling</option>
+</select>
+</label>
+<div class="identity">
+<label>Name <input name="name" autocomplete="name" maxlength="80" required>
+</label>
+    <label>Email or phone <input name="contact" maxlength="150" required>
+</label>
+</div>
+    <label>Your message<textarea name="message" rows="5" maxlength="1800" required>
+</textarea>
+</label>
+    <label class="permission">
+<input type="checkbox" name="consent" required>
+<span>I agree to share this message privately with the pastor for follow-up. The church keeps it for up to 30 days and need my permission to publish it.</span>
+</label>
+    <button class="btn">Send privately</button>
+<p role="status">
+</p>
+</form>
+<p class="fallback">To arrange a conversation, please speak with the pastor after Sunday service.</p>
 </section>
 </main>
 <aside>Have a question about Fortress of Hope? <a class="btn" aria-current="page" href="../contact/">Contact Us</a>

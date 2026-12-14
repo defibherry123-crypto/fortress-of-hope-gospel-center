@@ -28,8 +28,12 @@
 <div id="collections"></div>
 <div class="bar"><button class="btn" id="publish">Publish website updates</button></div>
 </div>
-<section id="care" hidden><h2>Private inbox</h2><p>Requests expire after 30 days. Keep them confidential. Obtain written permission before sharing a testimony.</p><button id="reload">Refresh inbox</button><div id="notes"></div></section>
-<section id="staff" hidden><h2>Staff access</h2><label>Staff name<input id="person" maxlength="60"></label><label>Permission<select id="permission"><option value="media">Media · website and broadcasts</option><option value="care">Pastoral care · private inbox only</option></select></label><button id="invite">Create staff key</button><p id="secret"></p><div id="people"></div></section>
+<section id="care" hidden><h2>Private inbox</h2><p>Requests expire after 30 days. Keep them confidential. Obtain written permission before sharing a testimony.</p><div class="filters">
+<label>Find requests<input type="search" id="query" placeholder="Name or message"></label>
+<label>Category<select id="topic"><option value="">All categories</option><option>Prayer</option><option>Message</option><option>Appointment</option><option>Counselling</option><option>Membership</option><option>Testimony</option></select></label>
+<label>Progress<select id="progress"><option value="">All statuses</option><option>New</option><option>Read</option><option>Follow up</option><option>Completed</option></select></label></div>
+<button id="reload">Refresh inbox</button><span id="count"></span><div id="notes"></div><button id="older" hidden>Load older requests</button></section>
+<section id="staff" hidden><h2>Staff access</h2><label>Staff name<input id="person" maxlength="60"></label><label>Permission<select id="permission"><option value="media">Media · website and broadcasts</option><option value="care">Pastoral care · prayer, membership and testimonies</option></select></label><button id="invite">Create staff key</button><p id="secret"></p><div id="people"></div></section>
 <div id="editor" hidden>
 
 <p><a href="/online/" target="_blank" rel="noopener">Watch Live ↗</a> · <a href="/media/messages/" target="_blank" rel="noopener">Message library ↗</a></p>

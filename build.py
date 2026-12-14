@@ -122,17 +122,22 @@ page('events','Events',eventblock.replace(btn('events','All events'),'')+section
 def extend(slug,extra):
     title,body=pages[slug]
     page(slug,title,body+extra)
-for route,kind,label in [(prayer,'Prayer','Send a prayer request'),(new,'Membership','Register your interest in membership'),('testimonies','Testimony','Send a testimony for review')]:
+for route,kind,label in [('contact','Message','Write to the pastor'),(prayer,'Prayer','Send a prayer request'),(new,'Membership','Register your interest in membership'),('testimonies','Testimony','Send a testimony for review')]:
     optional = '<span>Optional</span>' if kind=='Prayer' else ''
     required = '' if optional else 'required'
-    question={'Prayer':'How can we pray for you?', 'Membership':'How can we help you get connected?', 'Testimony':'Share your testimony'}[kind]
+    question={'Message':'Your message','Prayer':'How can we pray for you?', 'Membership':'How can we help you get connected?', 'Testimony':'Share your testimony'}[kind]
     form=f'''<form class="stack" data-request="{kind}" hidden method="post">
     <div class="identity"><label>Name {optional}<input name="name" autocomplete="name" maxlength="80" {required}></label>
     <label>Email or phone {optional}<input name="contact" maxlength="150" {required}></label></div>
     <label>{question}<textarea name="message" rows="5" maxlength="1800" required></textarea></label>
     <label class="permission"><input type="checkbox" name="consent" required><span>I agree to share this message privately with the pastoral team and administrators for follow-up. They keep it for up to 30 days and need my permission to publish it.</span></label>
     <button class="btn">Send privately</button><p role="status"></p></form>'''
-    if kind=='Prayer':
+    if kind=='Message':
+        form=form.replace('<div class="identity">','<label>How can the pastor help?<select name="topic"><option value="Message">Send a message</option><option value="Appointment">Request a meeting</option><option value="Counselling">Request counselling</option></select></label><div class="identity">').replace('the pastoral team and administrators','the pastor').replace('They keep it','The church keeps it')
+        pages[route]=(pages[route][0],pages[route][1].replace('<div class="grid">','<a class="btn" href="#pastor-message">Write to the pastor</a><div class="grid">'))
+        extend(route,section(label,form+'<p class="fallback">To arrange a conversation, please speak with the pastor after Sunday service.</p>'))
+        pages[route]=(pages[route][0],pages[route][1].replace('<h2>Write to the pastor','<h2 id="pastor-message">Write to the pastor'))
+    elif kind=='Prayer':
         page(route,label,f'''<section class="prayer-page"><div class="prayer-panel">
         <div class="prayer-art"><div><p>“Pray one for another.”</p><span>James 5:16 · KJV</span></div></div>
         <div class="prayer-body"><div class="eyeline">Prayer &amp; care</div><h1>Let us pray with you.</h1>
@@ -181,3 +186,26 @@ print(len(pages),'pages')
 base='https://fortress-of-hope-gospel-center.vercel.app/'
 Path('sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+base+(slug+'/' if slug else '')+'</loc></url>' for slug in pages)+'</urlset>')
 Path('robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /dashboard/\nDisallow: /api/\nSitemap: '+base+'sitemap.xml\n')
+
+# Keep the two sign-in pages separate and reuse the publishing controls.
+portal = Path('dashboard/index.html').read_text()
+portal = (portal.replace('href="team.css"','href="/dashboard/team.css"')
+          .replace('src="team.js"','src="/dashboard/team.js"')
+          .replace('<body>', '<body class="pastor">')
+          .replace('Media team', 'Pastor’s office')
+          .replace('Staff access key','Pastor’s private key')
+          .replace('Sign in to manage the livestream and sermon library.', 'Sign in to read private requests, manage church activities and oversee the media team.')
+          .replace('Church dashboard','Pastor’s office')
+          .replace('<div class="switches">','''<div class="switches"><button data-pane="overview">Overview</button>''')
+          .replace('<div id="site" hidden>', '''<div id="overview" hidden>
+<div class="office-hero"><div><p>FORTRESS OF HOPE · UYO</p><h2>Welcome, Pastor.</h2><p id="officeDate"></p></div></div>
+<div class="totals"><button data-filter="New">New requests<strong id="newCount">—</strong></button>
+<button data-filter="Prayer">Prayer requests<strong id="prayerCount">—</strong></button>
+<button data-filter="Follow up">Follow up<strong id="followCount">—</strong></button></div>
+<section><h2>Recent messages</h2><div id="recent"></div><button id="allNotes">Open private inbox →</button></section>
+<section><h2>Upcoming events</h2><div id="calendar"></div><button id="activities">Manage website &amp; events →</button></section>
+<section><h2>Church activity</h2><p id="summary"></p><button id="broadcast">Manage livestream &amp; sermons →</button></section>
+</div><div id="site" hidden>''')
+          .replace('<h2>Staff access</h2>', '<h2>Staff access</h2><p>Media editors manage public content. Pastoral care staff can handle prayer requests, membership enquiries and testimonies. Direct messages, appointments and counselling requests stay in your office. Keys issued here can be revoked below. Existing hosting keys must be rotated in Vercel.</p>'))
+Path('pastor').mkdir(exist_ok=True)
+Path('pastor/index.html').write_text(portal)
