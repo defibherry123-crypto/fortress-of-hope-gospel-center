@@ -78,7 +78,7 @@ function countdown() {
   const now = Date.now();
   const sunday = new Date(now + 3600000);
   sunday.setUTCDate(sunday.getUTCDate() - sunday.getUTCDay());
-  const next = [6,8,174].map(hour => new Date(sunday).setUTCHours(hour,0,0,0)).find(time => time > now);
+  const next = [6, 8, 3 * 24 + 16, 7 * 24 + 6].map(hour => new Date(sunday).setUTCHours(hour,0,0,0)).find(time => time > now);
   const minutes = Math.ceil((next-now)/60000);
   serviceTime.textContent = 'Next scheduled service in ' + Math.floor(minutes/1440) + 'd ' +
     Math.floor(minutes/60)%24 + 'h ' + minutes%60 + 'm';

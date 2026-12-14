@@ -59,33 +59,35 @@ steps = '<div class="grid steps">'+''.join(link(u,f'<svg viewBox="0 0 24 24">{ic
 nextblock = section('Find Your Next Step','<p>Whether it’s your first Sunday or you’ve been with us for years, there’s a way to connect.</p>'+steps)
 theme = 'GREATER GLORY'
 theme_year = 2026
+midweek = 'Communion and Anointing Service'
+schedule = f'Sundays at 7:00 AM and 9:00 AM<br>{midweek} every Wednesday at 5:00 PM'
 page('','Fortress of Hope Gospel Centre | Uyo',f'''
 <section class="hero">
 <video id="scene" muted loop playsinline preload="none" poster="im2.jpg" aria-hidden="true"></video>
 <div><span class="year-theme">{theme_year} theme · {theme}</span><h1>Find hope.<br>Find home.</h1><p>Welcome to Fortress of Hope Gospel Centre. Join us in Uyo for worship, the Word, and a church family that welcomes you as you are.</p>{btn('events','Upcoming Events')}{btn('media','Watch Messages')}</div>
 <button id="playback" aria-label="Play background video">▶</button></section>
-<div class="strip"><strong>Sunday at Fortress</strong><div>Join us at 7:00 AM or 9:00 AM on Nwaniba Road, Uyo.<br>{btn('uyo','See Service Times')}</div></div>
-<section class="banner center" style="--photo:url(im2.jpg)"><div><img src="Logo.png" alt=""><h2>Fortress of Hope Online</h2><p>Join us from wherever you are. Watch Sunday services and catch up on messages from our pastors.</p>{btn('online','Watch Live')}</div></section>
+<div class="strip"><strong>Worship in Uyo</strong><div>{schedule} WAT<br>{btn('uyo','See Service Times')}</div></div>
+<section class="banner center" style="--photo:url(im2.jpg)"><div><img src="Logo.png" alt=""><h2>Fortress of Hope Online</h2><p>Join us from wherever you are. Watch services and catch up on messages from our pastors.</p>{btn('online','Watch Live')}</div></section>
 {nextblock}
 <section class="banner welcome" style="--photo:url(im4.jpg)"><div><h2>New to Fortress of Hope?</h2><p>Get to know our church, what we believe, and what to expect when you visit us in Uyo.</p>{btn(about,'Learn More About Us')}{btn('online','Watch Live')}</div></section>''')
 page('nextsteps','Next Steps',nextblock)
-page('locations','Locations',section('Join us in Uyo or online',f'''<div class="pair"><img src="@@im1.jpg" alt="Our Uyo auditorium"><div><h3>Uyo, Akwa Ibom</h3><p>{address}</p>{btn('uyo','Service Times & Directions')}<hr><h3>Fortress Online</h3><p>Watch our services on Facebook.</p>{btn('online','Watch Live')}</div></div>'''))
-page('uyo','Uyo',banner('Uyo, Nigeria',address,'im1.jpg',btn(maps,'Get Directions'))+section('Sunday service times','<p>All times are West Africa Time (UTC+1).</p><div class="times">7:00 AM &nbsp; / &nbsp; 9:00 AM</div>'+btn(visit,'What to Expect')+btn('events','Events in Uyo'))+nextblock)
+page('locations','Locations',section('Join us in Uyo or online',f'''<div class="pair"><img src="@@im1.jpg" alt="Our Uyo auditorium"><div><h3>Uyo, Akwa Ibom</h3><p>{address}</p><p>{schedule} WAT</p>{btn('uyo','Service Times & Directions')}<hr><h3>Fortress Online</h3><p>Watch our services on Facebook.</p>{btn('online','Watch Live')}</div></div>'''))
+page('uyo','Uyo',banner('Uyo, Nigeria',address,'im1.jpg',btn(maps,'Get Directions'))+section('Weekly service times',f'<p>All times are West Africa Time (UTC+1).</p><h3>Sunday services</h3><div class="times">7:00 AM &amp; 9:00 AM</div><h3>Midweek {midweek}</h3><div class="times">Wednesdays at 5:00 PM</div>'+btn(visit,'What to Expect')+btn('events','Events in Uyo'))+nextblock)
 youtube = 'https://www.youtube.com/@rev.princeamba1506'
 live_url = fb + '/live/'
 player = '''<div class="waiting"><img src="@@Logo.png" alt="">
 <h2>Join us for worship</h2>
-<p id="service-time">Watch our Sunday broadcast here when we’re live on YouTube.</p>
+<p id="service-time">Watch our broadcast here when we’re live on YouTube.</p>
 <button class="btn" id="watch" hidden>Open YouTube player</button>
 <noscript>Use the links below to watch.</noscript></div>'''
 page('online','Watch Live',f'''<section class="stream">
 <h1>Fortress of Hope Online</h1>
-<p>Sunday services at 7:00 AM and 9:00 AM WAT · Uyo, Nigeria</p>
+<p>{schedule} WAT · Uyo, Nigeria</p>
 <div class="screen">{player}</div>
 <div class="options">{link(youtube+'/live','YouTube Live')} {link(live_url,'Facebook Live')} {link(videos,'Past Services')} {link(prayer,'Ask for Prayer')}</div>
 </section>'''+nextblock)
 page(about,'Who We Are',banner('Who we are','We are a Bible-based Pentecostal church in Uyo.','img5.jpg',btn(faith,'Our Beliefs')+btn(visit,'What to Expect'))+f'<section class="wrap annual-theme"><span class="year-theme">Our theme for {theme_year}</span><h2>{theme}</h2>'+btn('ministries','Explore Ministries')+'</section>'+nextblock)
-page(visit,'What to Expect',banner('Your first Sunday','Come to either service for music, prayer, and teaching from the Bible. You’re welcome to come on your own or bring someone with you.','im2.jpg',btn('uyo','Plan Your Visit'))+section('Before you come',faq(('Where do I go?',address+'.'),('Which service should I attend?','Choose the time that works for you, 7:00 AM or 9:00 AM on Sunday.'),('How can I meet people?',link(group,'Ask about a small group')+' or introduce yourself after service.'))))
+page(visit,'What to Expect',banner('Your first visit','Join us for music, prayer, and teaching from the Bible. You’re welcome to come on your own or bring someone with you.','im2.jpg',btn('uyo','Plan Your Visit'))+section('Before you come',faq(('Where do I go?',address+'.'),('Which service should I attend?',f'Join us on Sundays at 7:00 AM or 9:00 AM, or come to our {midweek} every Wednesday at 5:00 PM.'),('How can I meet people?',link(group,'Ask about a small group')+' or introduce yourself after service.'))))
 page(faith,'Our Beliefs',banner('Our beliefs','We believe in Jesus Christ as Saviour. We teach the Bible so believers can grow in faith and put God’s Word into practice.','im1.jpg',btn('media','Explore Messages'))+section('Our Pentecostal faith','<p>Prayer, worship, and the work of the Holy Spirit are central to our life together. We believe God continues to work through signs and wonders.</p>'+btn('contact','Ask a Question')))
 page('giving','Giving',banner('Why give?','Giving is one way we worship God and care for our neighbours. Thank you for supporting the work of Fortress of Hope in Uyo.','im2.jpg',btn('giving/ways','Ways to Give'))+section('Questions about giving?',btn('giving/faq','Read the FAQ')))
 page('giving/ways','Ways to Give',section('Ways to give',grid([('uyo','In person','Ask the church team about giving at either Sunday service.'),(fb,'By bank transfer','Confirm current account details directly with the church before sending funds.'),('giving/faq','Giving FAQ','Read about giving safely and getting help.')])))
@@ -101,7 +103,7 @@ archive = '''<form role="search"><input type="search" aria-label="Search message
 page('media','Media',section('Search Fortress of Hope Messages',archive+btn('media/messages','View All Messages'))+section('More from Fortress',grid([('worship','Worship','Sing and pray with us.'),('media/highlights','Church Highlights','Watch moments from our services.'),('online','Online Services','Find our broadcasts.')])))
 page('media/messages','Messages',section('Messages',archive+btn(videos,'Facebook Video Library')))
 page('media/highlights','Church Highlights',section('Church highlights','<video controls playsinline preload="none" src="@@Site.mp4" poster="@@im4.jpg"></video><p>Moments of teaching, prayer, and worship from Fortress of Hope Gospel Centre.</p>'+btn('online','Watch Live')))
-page('worship','Worship',banner('Worship with us','Every Sunday, we gather in Uyo to sing, pray, and give thanks to God.','im4.jpg',btn('media/highlights','Watch Highlights')+btn('uyo','Join Us Sunday'))+section('Get involved','<p>Interested in serving through music? Tell us about your voice or instrument.</p>'+btn('serve','Start Serving')))
+page('worship','Worship',banner('Worship with us',f'We worship together on Sundays at 7:00 AM and 9:00 AM. Join us for our {midweek} every Wednesday at 5:00 PM.','im4.jpg',btn('media/highlights','Watch Highlights')+btn('uyo','Service Times'))+section('Get involved','<p>Interested in serving through music? Tell us about your voice or instrument.</p>'+btn('serve','Start Serving')))
 ministries=[('youth','Youth','Teens build friendships as they explore the Bible together.'),('adults','Adults','Grow in faith through Bible study, mentoring, and support groups.'),(group,'Small Groups','Meet weekly for prayer, study, and fellowship.'),('missions','Outreach','Serve our neighbours through local projects and missions.'),('serve','Start Serving','Tell us what you enjoy doing and when you can help.'),(new,'New Here?','Get to know the church and meet our community.')]
 page('ministries','Ministries',section('Ministries',grid(ministries)))
 for route,title,desc in ministries+[(prayer,'Ask for Prayer','We would love to pray with you. Send a private message to the church or speak to us after a Sunday service.')]:
@@ -120,7 +122,7 @@ page('pastors','Our Pastors',portraits+nextblock)
 page('gallery','Church Gallery',section('Life at Fortress','''<p>Worship, prayer and fellowship in Uyo.</p><div id="gallery" class="pictures"></div>''')+section('Service highlights','<video controls playsinline preload="none" poster="/im4.jpg" src="/Site.mp4"></video>'))
 page('devotionals','Daily Devotional',section('Today’s devotional','<article id="reading"></article>'+btn('media','Explore messages')))
 page('testimonies','Testimonies',section('Stories of faith','<div id="stories"><p>How has God been at work in your life? Share your story with the pastoral team.</p></div>'+btn(fb,'Contact the church')))
-page('events','Events',eventblock.replace(btn('events','All events'),'')+section('Weekly worship','<p>Sundays at 7:00 am and 9:00 am WAT, opposite NDLEA, Ibiaku, Nwaniba Road, Uyo.</p>'+btn('online','Watch Live')))
+page('events','Events',eventblock.replace(btn('events','All events'),'')+section('Weekly worship',f'<p>{schedule} WAT</p><p>{address}</p>'+btn('online','Watch Live')))
 def extend(slug,extra):
     title,body=pages[slug]
     page(slug,title,body+extra)
@@ -172,7 +174,7 @@ for slug,(title,body) in pages.items():
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)}{' | Fortress of Hope Gospel Centre' if slug else ''}</title>
 <link rel="stylesheet" href="@@styles.css">
-<meta name="description" content="{escape(title)} · Fortress of Hope Gospel Centre, Ibiaku, Nwaniba Road, Uyo. Join us on Sundays at 7 am and 9 am WAT.">
+<meta name="description" content="{escape(title)} · Fortress of Hope Gospel Centre, Ibiaku, Nwaniba Road, Uyo. Join us on Sundays at 7 am and 9 am and Wednesdays at 5 pm WAT.">
 <link rel="canonical" href="https://fortress-of-hope-gospel-center.vercel.app/{slug+'/' if slug else ''}">
 <meta property="og:title" content="{escape(title)}"><meta property="og:image" content="https://fortress-of-hope-gospel-center.vercel.app/photos/together.jpg">
 <script defer src="@@app.js"></script><script defer src="@@church.js"></script></head>

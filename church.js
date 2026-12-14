@@ -18,7 +18,7 @@ function events(rows){
   if(!target)return;
   target.replaceChildren();
   const future=rows.filter(x=>x.date.slice(0,10)>=today).sort((a,b)=>a.date.localeCompare(b.date));
-  if(!future.length)target.append(element('p','Join us on Sundays at 7 am and 9 am in Uyo.'));
+  if(!future.length)target.append(element('p','Join us on Sundays at 7 am and 9 am or Wednesdays at 5 pm for our Communion and Anointing Service in Uyo.'));
   for(const item of future.slice(0,location.pathname==='/'?2:100)){
     const when=new Date(item.date+':00+01:00');
     const format=opts=>when.toLocaleString('en-GB',{timeZone:'Africa/Lagos',...opts});
