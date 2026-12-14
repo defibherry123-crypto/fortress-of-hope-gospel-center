@@ -193,3 +193,16 @@ header nav a.on-air{color:#bc1835}
 .year-theme{display:block;font-weight:800;font-size:clamp(.78rem,1.1vw,1rem);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem}
 .annual-theme{background:linear-gradient(120deg,#eff5ff,#fff);color:#1348cc}
 .annual-theme h2{font-size:clamp(1.8rem,6vw,5rem);line-height:1.1}
+
+.identity,#core-values{padding:clamp(44px,6vw,88px) var(--edge);scroll-margin-top:120px}
+.identity{display:grid;grid-template-columns:1fr 1fr;gap:5vw}
+.identity h2{color:var(--primary);font-size:clamp(32px,3vw,44px)}
+.identity p{margin:1em 0 0;font-size:clamp(17px,1.45vw,21px);line-height:1.7}
+#mission{scroll-margin-top:120px}
+#core-values{background:linear-gradient(115deg,#102e76,#174ac6);color:white}
+#core-values ol{margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);column-gap:4vw;list-style:none;counter-reset:value}
+#core-values li{display:flex;align-items:center;gap:16px;border-top:1px solid #ffffff50;padding:20px 0;font-size:clamp(17px,1.55vw,23px);font-weight:700;counter-increment:value}
+#core-values li:before{content:counter(value,decimal-leading-zero);color:#a9e5ff;font-size:15px;font-weight:800}
+@media(max-width:900px){#core-values ol{grid-template-columns:1fr 1fr}}
+@media(max-width:740px){.identity{grid-template-columns:1fr;gap:32px}}
+@media(max-width:560px){#core-values ol{grid-template-columns:1fr}#core-values li{padding:12px 0}}

@@ -86,7 +86,20 @@ page('online','Watch Live',f'''<section class="stream">
 <div class="screen">{player}</div>
 <div class="options">{link(youtube+'/live','YouTube Live')} {link(live_url,'Facebook Live')} {link(videos,'Past Services')} {link(prayer,'Ask for Prayer')}</div>
 </section>'''+nextblock)
-page(about,'Who We Are',banner('Who we are','We are a Bible-based Pentecostal church in Uyo.','img5.jpg',btn(faith,'Our Beliefs')+btn(visit,'What to Expect'))+f'<section class="wrap annual-theme"><span class="year-theme">Our theme for {theme_year}</span><h2>{theme}</h2>'+btn('ministries','Explore Ministries')+'</section>'+nextblock)
+core_values = [
+    'Fear of God', 'Integrity', 'Excellence', 'Teamwork', 'Soul-winning', 'Discipleship',
+    'Compassion', 'Marital Sanctity', 'Community Impact', 'Fellowship', 'Dedicated Leadership', 'Followership'
+]
+identity = """
+<div class="identity" id="vision">
+<section><h2>Our vision</h2>
+<p>Building a Bible-based Ministry with Strong Pentecostal and Charismatic Traditions that will minister to the totality of Man in the Contemporary World.</p></section>
+<section id="mission"><h2>Our mission</h2>
+<p>Bringing people of different Ethnic Backgrounds and Races to the knowledge of Jesus Christ as Savior and the establishment of the Believer in the Faith through the Teaching of the Word of God with Signs and Wonders.</p></section>
+</div>
+<section id="core-values"><h2>Our core values</h2><ol>
+""" + ''.join(f'<li>{value}</li>' for value in core_values) + '</ol></section>'
+page(about,'Who We Are',banner('Who we are','We are a Bible-based Pentecostal church in Uyo.','img5.jpg',btn(faith,'Our Beliefs')+btn(visit,'What to Expect'))+identity+f'<section class="wrap annual-theme"><span class="year-theme">Our theme for {theme_year}</span><h2>{theme}</h2>'+btn('ministries','Explore Ministries')+'</section>'+nextblock)
 page(visit,'What to Expect',banner('Your first visit','Join us for music, prayer, and teaching from the Bible. You’re welcome to come on your own or bring someone with you.','im2.jpg',btn('uyo','Plan Your Visit'))+section('Before you come',faq(('Where do I go?',address+'.'),('Which service should I attend?',f'Join us on Sundays at 7:00 AM or 9:00 AM, or come to our {midweek} every Wednesday at 5:00 PM.'),('How can I meet people?',link(group,'Ask about a small group')+' or introduce yourself after service.'))))
 page(faith,'Our Beliefs',banner('Our beliefs','We believe in Jesus Christ as Saviour. We teach the Bible so believers can grow in faith and put God’s Word into practice.','im1.jpg',btn('media','Explore Messages'))+section('Our Pentecostal faith','<p>Prayer, worship, and the work of the Holy Spirit are central to our life together. We believe God continues to work through signs and wonders.</p>'+btn('contact','Ask a Question')))
 page('giving','Giving',banner('Why give?','Giving is one way we worship God and care for our neighbours. Thank you for supporting the work of Fortress of Hope in Uyo.','im2.jpg',btn('giving/ways','Ways to Give'))+section('Questions about giving?',btn('giving/faq','Read the FAQ')))
