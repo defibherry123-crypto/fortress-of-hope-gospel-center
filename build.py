@@ -22,7 +22,7 @@ tabs = [
  [('worship','Worship'),('media/highlights','Highlights'),('serve','Start Serving')],
  [('nextsteps','Next Steps'),('devotionals','Daily Devotional'),(prayer,'Prayer'),(group,'Small Groups'),(new,'New Here?')]]
 groups = [('Ways to Connect',[(new,'New Here?'),('ministries','Ministries'),('youth','Youth'),('adults','Adults'),(group,'Small Groups'),('missions','Outreach'),('serve','Start Serving'),('events','Events'),('gallery','Gallery'),('testimonies','Testimonies')]),
- ('About Us',tabs[0]+[('uyo','Service Times'),('contact','Contact Us'),('pastors','Our Pastors')]),
+ ('About Us',tabs[0]+[('uyo','Service Times'),('contact','Contact Us'),('pastors','Meet Our Lead Mentor')]),
  ('Watch & Grow',[('online','Watch Live'),('media/messages','Messages'),('media/highlights','Church Highlights'),('worship','Worship'),('nextsteps','Next Steps'),('devotionals','Daily Devotional'),(prayer,'Ask for Prayer'),('giving','Give')])]
 def logo(name):
     return f'<img class="social-logo" src="@@{name.lower()}.svg" alt="{name}" width="30" height="30">'
@@ -129,9 +129,9 @@ eventblock = """<section class="wrap programme"><div class="eyeline">Gather with
 <article><h3>Christmas Carol</h3><p>Wednesday 16 December 2026 · 5:00 pm WAT</p></article>
 <article><h3>Cross Over Service</h3><p>Thursday 31 December 2026 · 9:00 pm WAT</p></article>
 </div>"""+btn('uyo','Get directions')+btn('events','All events')+'</section>'
-portraits = """<section class="wrap"><div class="eyeline">Our pastors</div><h2>Rev. Prince &amp; Dr Mrs Evelyn Amba</h2>
+portraits = """<section class="wrap"><div class="eyeline">Meet Our Lead Mentor</div><h2>Rev. Prince &amp; Dr Mrs Evelyn Amba</h2>
 <div class="leaders"><article><img data-portrait="0" src="/photos/prince.jpg" alt="Rev. Prince Amba"><h3>Rev. Prince Amba</h3><p>Explore Rev. Prince’s teaching ministry and watch messages from Fortress of Hope in Uyo.</p>"""+btn(youtube,'Visit YouTube')+"""</article><article><img data-portrait="1" src="/photos/evelyn.jpg" alt="Dr Mrs Evelyn Amba"><h3>Dr Mrs Evelyn Amba</h3><p>Join Dr Mrs Evelyn in prayer and worship with the Fortress of Hope church family.</p>"""+btn(prayer,'Ask for Prayer')+'</article></div></section>'
-page('pastors','Our Pastors',portraits+nextblock)
+page('pastors','Meet Our Lead Mentor',portraits+nextblock)
 page('gallery','Church Gallery',section('Life at Fortress','''<p>Worship, prayer and fellowship in Uyo.</p><div id="gallery" class="pictures"></div>''')+section('Service highlights','<video controls playsinline preload="none" poster="/im4.jpg" src="/Site.mp4"></video>'))
 page('devotionals','Daily Devotional',section('Today’s devotional','<article id="reading"></article>'+btn('media','Explore messages')))
 page('testimonies','Testimonies',section('Stories of faith','<div id="stories"><p>How has God been at work in your life? Share your story with the pastoral team.</p></div>'+btn(fb,'Contact the church')))
@@ -172,7 +172,7 @@ extend('giving/ways',section('Tithes, offerings and special gifts','''<p id="ban
 <label>Email for receipt<input type="email" name="email" required></label><button class="btn">Continue to Paystack</button></form>
 <div role="status" id="receipt"></div>'''))
 extend(about,portraits)
-extend('',section('Explore Fortress',grid([('pastors','Our pastors','Meet Rev. Prince and Dr Mrs Evelyn Amba.'),('gallery','Church gallery','See our church family in worship.'),('devotionals','Daily devotional','Take a moment to read and pray.')])))
+extend('',section('Explore Fortress',grid([('pastors','Meet Our Lead Mentor','Rev. Prince and Dr Mrs Evelyn Amba.'),('gallery','Church gallery','See our church family in worship.'),('devotionals','Daily devotional','Take a moment to read and pray.')])))
 
 pages['']=(pages[''][0],pages[''][1].replace('<section class="banner center"',eventblock+'<section class="banner center"'))
 for slug,(title,body) in pages.items():
